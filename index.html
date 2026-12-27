@@ -32,6 +32,7 @@ h1{font-size:clamp(30px,5vw,46px);line-height:1.08;font-weight:700;text-wrap:bal
 .chart{position:relative;display:flex;gap:clamp(3px,.8vw,10px);height:250px;margin:26px 0 46px;padding-left:30px}
 .chart>i{position:absolute;inset-inline:0;border-top:1px solid var(--line);color:var(--soft);font:13px/1 Figtree,sans-serif}.chart>i::before{content:attr(data-v);position:absolute;left:0;top:-15px}
 .col{position:relative;flex:1;align-items:stretch;display:flex;flex-direction:column;justify-content:flex-end;height:100%;padding:0;border:0;background:none;color:inherit;font:inherit}
+#logRows .col{max-width:80px}
 button.col{cursor:pointer;border-radius:6px 6px 0 0}button.col:hover{background:color-mix(in srgb,var(--wash) 35%,var(--card))}.col[aria-pressed=true]{background:color-mix(in srgb,var(--wash) 62%,var(--card))}
 .col u,.col b{flex:none}.col u{display:block;width:100%;background:var(--c);text-decoration:none}.col u:first-of-type{border-radius:4px 4px 0 0}.col b{font-size:14px;font-weight:600;text-align:center;line-height:1.5}
 .col em{position:absolute;top:calc(100% + 6px);inset-inline:-8px;text-align:center;font:13px/1.25 Figtree,sans-serif;color:var(--soft);white-space:pre}.col[aria-pressed=true] em{color:var(--ink);font-weight:700}
@@ -167,10 +168,12 @@ function advice(r,cur,left,easyPc,streak){
  else if(cur>=4&&!a.length)a.push(['Protect the long run','If you are short of time this week, drop an easy run, not the long one.']);
  return a.length?a.slice(0,2):[['Carry on as you are','Your training is on track. Do the planned runs as written.']];
 }
+// Progress ignores runs from before this Monday, two weeks before the plan starts
+const SINCE=add(START,-14);
 let picked=null,all=false;
 function charts(cur){
  const now=Math.floor(gap(today,START)/7),mon=i=>add(START,i*7);
- const past=[...Array(14).keys()].map(k=>{const i=now-13+k;return{i,km:wkm(mon(i)),n:between(mon(i),mon(i+1)).length}}),top=Math.max(30,Math.ceil(Math.max(...past.map(w=>w.km))/10)*10);
+ const past=[...Array(Math.max(1,Math.min(now,13)+3)).keys()].map(k=>{const i=k-2;return{i,km:wkm(mon(i)),n:between(mon(i),mon(i+1)).length}}),top=Math.max(30,Math.ceil(Math.max(...past.map(w=>w.km))/10)*10);
  $('logRows').innerHTML=axis(top,10)+past.map((w,k)=>`<div class="col">${w.n?`<b>${w.km.toFixed(0)}</b><u class="${w.n>=3?'k1':'k2'}" style="height:${100*w.km/top}%"></u>`:''}${tick(mon(w.i),k&&mon(w.i-1))}</div>`).join('');
  $('logRows').setAttribute('aria-label','Kilometres per week: '+past.map(w=>`${fmt(mon(w.i),{day:'numeric',month:'short'})} ${w.km.toFixed(0)}`).join(', '));
  const sel=picked??cur;let any=false;
@@ -208,14 +211,15 @@ function render(){
  const nW=Math.min(40,Math.max(1,end-Math.floor(gap(day(oldest.date),START)/7)));let streak=0,best=0;
  for(let i=end-nW;i<end;i++){if(kept(i)){streak++;best=Math.max(best,streak)}else streak=0}
  let now3=0;for(let i=end-1;i>end-nW&&kept(i);i--)now3++;
- const z=runs.filter(r=>r.zones&&gap(asOf,day(r.date))<=42),zt=[0,1,2].map(k=>sum(z.map(r=>r.zones[k]))),za=sum(zt)||1,easyPc=Math.round(100*zt[0]/za),hardPc=Math.round(100*zt[2]/za);
+ const z=runs.filter(r=>r.zones&&gap(asOf,day(r.date))<=42&&day(r.date)>=SINCE),zt=[0,1,2].map(k=>sum(z.map(r=>r.zones[k]))),za=sum(zt)||1,easyPc=Math.round(100*zt[0]/za),hardPc=Math.round(100*zt[2]/za);
  const r=load.ratio;
  const put=(k,h,p)=>{$('h-'+k).textContent=h;$('p-'+k).textContent=p};
- put('steady',now3>=4?`${now3} weeks in a row on plan`:`You ran in ${14-[...Array(14).keys()].filter(k=>!wkm(add(START,(Math.floor(gap(today,START)/7)-k)*7))).length} of the last 14 weeks`,now3>=4?'Keep it going. It matters more than any single session.':`Regular weeks matter more than pace or distance. Your longest streak of steady weeks is ${best}, so beat that first.`);
+ const count=runs.filter(r=>day(r.date)>=SINCE).length;
+ put('steady',now3>=4?`${now3} weeks in a row on plan`:`${count} run${count===1?'':'s'} since ${fmt(SINCE,{day:'numeric',month:'long'})}`,now3>=4?'Keep it going. It matters more than any single session.':'Aim for three runs a week, every week. That habit matters more than pace or distance.');
  put('effort',!z.length?'No heart-rate data yet':easyPc<65?`Only ${easyPc}% of your recent running was easy`:`${easyPc}% of your recent running was easy`,easyPc<65?`Most of it should be. Slowing down to under ${easyHr()} bpm lets you run more often and recover faster.`:'That is what lets you add distance safely.');
  const mid=100-easyPc-hardPc,lab=v=>v>=14?`${v}%`:'';
- $('mix').innerHTML=z.length?`<span>Last 6 weeks</span><span class="stack">${[['easy',easyPc],['mid',mid],['hard',hardPc]].map(([c,v])=>`<i class="${c}" style="width:${v}%">${lab(v)}</i>`).join('')}</span><span>Aim for</span><span class="stack"><i class="easy" style="width:80%">about 80% easy</i><i class="mid" style="width:20%"></i></span>`:'';
- $('efforts').innerHTML=runs.filter(r=>r.zones).slice(0,10).map(r=>`<span>${fmt(day(r.date),{day:'numeric',month:'short'})}</span>${stack(r.zones)}<span>${r.km.toFixed(1)} km</span>`).join('');
+ $('mix').innerHTML=z.length?`<span>Your runs</span><span class="stack">${[['easy',easyPc],['mid',mid],['hard',hardPc]].map(([c,v])=>`<i class="${c}" style="width:${v}%">${lab(v)}</i>`).join('')}</span><span>Aim for</span><span class="stack"><i class="easy" style="width:80%">about 80% easy</i><i class="mid" style="width:20%"></i></span>`:'';
+ $('efforts').innerHTML=runs.filter(r=>r.zones&&day(r.date)>=SINCE).slice(0,10).map(r=>`<span>${fmt(day(r.date),{day:'numeric',month:'short'})}</span>${stack(r.zones)}<span>${r.km.toFixed(1)} km</span>`).join('');
  const focus=advice(r,S.cur,left,z.length?easyPc:100,now3);$('push').hidden=!focus.length;$('focus').innerHTML=focus.map(([h,t])=>`<li><h3>${h}</h3><p>${t}</p></li>`).join('');
  const t=fit.thr;$('pred').textContent=fit.mar;$('far').textContent=lng.km.toFixed(1);
  const A=110,B=190,e=easyHr(),h=fit.thrHr;
