@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paris marathon coach</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1424);--ink:light-dark(#10203a,#eaf0fa);--soft:light-dark(#4c5b74,#a9b8d0);--line:light-dark(#cdd7e6,#2a3b58);--blue:light-dark(#0b3f91,#0b2f6b);--green:light-dark(#0b6a45,#0b5539);--hot:light-dark(#c8361a,#ff8465);--tint:light-dark(#e9f0fb,#122340)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1240px;margin:auto;padding:clamp(28px,4vw,56px) max(16px,4vw)}
+h1,h2,h3,.big{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5.4vw,52px);text-wrap:balance}h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:18px}h3{font-size:23px}
+p{margin:6px 0;max-width:68ch}.soft{color:var(--soft)}small{font-size:14px}
+.hero{background:var(--blue);color:#fff;border-bottom:12px solid var(--green)}
+.hero .in{padding-bottom:20px}.hero p{color:#dbe7fb}
+.next{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px 40px;align-items:end}
+#chart{display:block;width:100%;height:270px;margin-top:22px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.day{border-top:4px solid light-dark(#0b3f91,#6f9be0);padding-top:12px}.day.done{border-color:var(--green)}.day.nxt{border-color:var(--hot)}
+.big{font-size:46px}.tag{font-weight:600}.nxt .tag{color:var(--hot)}
+.tint{background:var(--tint)}
+.says{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}
+.pace{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+select,textarea,button{font:inherit;font-size:17px;border:1.5px solid var(--soft);border-radius:4px;background:var(--bg);color:var(--ink);padding:9px 12px;min-height:44px}
+button{cursor:pointer;font-weight:600}button.go{background:var(--blue);color:#fff;border-color:var(--blue)}button:disabled{opacity:.6}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+textarea{width:100%;display:block;min-height:84px}
+.wk{display:grid;grid-template-columns:150px minmax(0,1fr) 90px;gap:4px 20px;padding:13px 0;border-top:1px solid var(--line)}
+.wk b:last-child{text-align:right}.wk.cur{background:var(--tint);box-shadow:0 0 0 10px var(--tint);border-color:transparent}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:9px 4px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}
+@media(max-width:760px){.next,.two,.says{grid-template-columns:minmax(0,1fr)}.two{gap:36px}}
+@media(max-width:600px){.cols,.pace{grid-template-columns:minmax(0,1fr);gap:22px}.wk{grid-template-columns:minmax(0,1fr) 80px}.wk span{grid-column:1/-1;grid-row:2}}
+</style></head><body>
+<header class="hero"><div class="in">
+<div class="next"><div><h1 id="title">Paris marathon coach</h1><p id="nextp"></p></div><p id="why"></p></div>
+<svg id="chart" role="img" aria-label="Weekly running distance: the 14 weeks before the plan and the 14 planned weeks to the race"></svg>
+<p><small id="status">Showing the log saved on 27 December 2026.</small></p>
+</div></header>
+<main>
+<section><div class="in"><h2 id="wkh">This week</h2><div class="cols" id="days"></div><p id="wknote" class="soft" style="margin-top:20px"></p></div></section>
+<section class="tint"><div class="in"><h2>What your log says</h2><div class="says" id="says"></div></div></section>
+<section><div class="in"><h2>Run these paces</h2>
+<label for="goal">Working goal </label><select id="goal"><option value="275">4:35</option><option value="285">4:45</option><option value="300" selected>5:00</option><option value="315">5:15</option></select>
+<div class="pace" id="paces"></div>
+<p class="soft">COROS predicts <span id="pred"></span> for the marathon, but that assumes endurance your log does not show yet: your longest run is <span id="far"></span> km. 5:00 is the safer working goal. Settle on a goal after the 21 km run in week 7.</p></div></section>
+<section class="tint"><div class="in"><h2>The road to race day</h2><p class="soft">Three runs a week, with lighter weeks 4 and 8 and a taper from week 12. From week 5, add an optional easy 5 km if you feel fresh.</p><div id="plan" style="margin-top:20px"></div></div></section>
+<section><div class="in two"><div><h2>Recent runs</h2><table><thead><tr><th>Date</th><th>km</th><th>Pace</th><th>Avg HR</th></tr></thead><tbody id="runs"></tbody></table></div></div></section>
+<section class="tint"><div class="in"><h2>Before you trust it</h2>
+<p>This is general training guidance, not medical advice. Skip a run if pain changes how you run, and see a professional if it lasts more than a few days. Get chest pain, fainting or unusual breathlessness checked urgently.</p>
+<p>On runs longer than about 90 minutes, practise the food and drink you plan to use on race day.</p>
+<p>Race date used: Sunday 4 April 2027, as reported by <a href="https://www.redbull.com/fr-fr/marathon-paris-2027" style="color:inherit">Red Bull France</a>. At least one listing says 11 April, so check your race entry.</p></div></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),D=864e5;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const day=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const gap=(a,b)=>Math.round((a-b)/D);
+const fmt=(d,o={weekday:'short',day:'numeric',month:'short'})=>d.toLocaleDateString('en-GB',o);
+const mmss=s=>Math.floor(Math.round(s)/60)+':'+String(Math.round(s)%60).padStart(2,'0');
+const secs=t=>t.split(':').reduce((a,b)=>a*60+ +b,0);
+const START=day('2026-12-28'),RACE=day('2027-04-04'),now=new Date(),today=add(now,0);
+// date, km, seconds, average heart rate
+let runs=[['2026-12-26',12.68,5149,158],['2026-12-24',6.29,2377,163],['2026-12-21',10.42,3859,161],['2026-12-12',10.64,3827,167],['2026-11-28',10.69,3764,162],['2026-11-05',5.85,2139,166],['2026-10-21',5.08,1788,163],['2026-09-26',14.11,5093,167],['2026-09-23',5.30,1889,165],['2026-09-21',10.27,3647,160]].map(r=>({date:r[0],km:r[1],sec:r[2],hr:r[3]}));
+let asOf=day('2026-12-27');
+let load={date:'2026-12-27',ratio:1.48,short:70,long:47},fit={vo2:'49',thr:329,thrHr:169,mar:'4:34:36'},other=[];
+// easy km, midweek km, long km, midweek session (blank = easy), long-run note
+const P=[[5,6,10],[6,6,13],[6,7,15,'3 × 6 min at tempo'],[5,6,12],[6,8,17,'3 × 8 min at tempo'],[7,8,19,'4 × 8 min at tempo'],[7,9,21,'3 × 10 min at tempo','last 4 km at marathon pace'],[6,7,16],[8,9,24,'2 × 15 min at tempo'],[8,10,26,'3 × 12 min at tempo','last 8 km at marathon pace'],[8,10,29,'6 km at marathon pace','stop at 3 h 20 if you get there first'],[7,9,20,'5 km at marathon pace'],[6,7,14,'3 km at marathon pace'],[5,3,42.2,'','race day']];
+const week=i=>{const m=add(START,i*7),p=P[i],last=i===13;return[
+ {d:add(m,1),km:p[0],kind:'Easy',note:`Keep under ${easyHr()} bpm, slow enough to talk in full sentences. Walk if you need to.`},
+ {d:add(m,3),km:p[1],kind:p[3]?(p[3].includes('marathon')?'Marathon pace':'Tempo'):'Easy',note:p[3]?p[3]+', the rest easy.':'Relaxed, flat if you can.'},
+ {d:add(m,last?6:5),km:p[2],kind:last?'Race day':'Long',note:last?'Start slower than feels right.':(p[4]?p[4][0].toUpperCase()+p[4].slice(1)+'.':`Under about ${easyHr()+5} bpm throughout. Walk the hills.`)}]};
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const between=(a,b)=>runs.filter(r=>{const d=day(r.date);return d>=a&&d<b});
+const easyHr=()=>Math.round((fit.thrHr||169)*.89);
+const wkm=m=>sum(between(m,add(m,7)).map(r=>r.km));
+let goal=300;try{goal=+localStorage.getItem('goal')||300;}catch{}
+$('goal').value=goal;if(!$('goal').value){goal=300;$('goal').value=300}
+
+function state(){
+ const raw=Math.floor(gap(today,START)/7),cur=Math.max(0,Math.min(13,raw));
+ const build=i=>{const s=week(i),got=between(add(START,i*7),add(START,i*7+7)).slice();
+  got.reverse().forEach(r=>{const off=x=>Math.abs(day(r.date)-x.d),x=s.filter(x=>!x.done&&r.km>=x.km*.8).sort((a,b)=>off(a)-off(b))[0];if(x)x.done=r});return s};
+ const s=build(cur),old=gap(today,asOf)>3;let why=old?[`This log stops on ${fmt(asOf,{day:'numeric',month:'long'})}, so the advice below follows the plan and cannot see newer runs.`]:[];
+ const adjust=(list,i)=>{
+  if(old)return;
+  const longest=Math.max(0,...runs.filter(r=>gap(today,day(r.date))<=28).map(r=>r.km)),cap=Math.max(8,Math.round(longest+3)),L=list[2];
+  if(i<13&&!L.done&&L.km>cap){why.push(`The long run is cut from ${L.km} to ${cap} km because your longest run in the last four weeks was ${longest.toFixed(1)} km.`);L.km=cap;L.note='Easy throughout.'}
+  const before=add(START,(i-1)*7);
+  if(i>0&&i<13&&asOf>=add(before,6)&&between(before,add(before,7)).length<2){const p=P[i-1];[0,1].forEach(k=>{const y=list[k];if(y.done)return;y.km=Math.min(y.km,p[k]);y.kind='Easy';y.note=`Under ${easyHr()} bpm. Just get back into the rhythm.`});why.push('You ran less than twice last week, so this week has no hard running. Just get back into the rhythm.')}
+  const x=list.find(y=>!y.done&&y.d>=today);
+  if(i<13&&x&&load.ratio>1.5&&gap(today,day(load.date))<=3){x.km=Math.max(3,Math.round(x.km*.75));x.kind=x.kind==='Long'?'Long':'Easy';x.note='Shortened and kept easy while your load settles.';why.push(`Your load ratio is ${load.ratio}, so the next run is shorter and easy.`)}
+ };
+ adjust(s,cur);
+ let nx=s.find(x=>!x.done&&x.d>=today);
+ if(!nx&&cur<13){const n=week(cur+1);adjust(n,cur+1);nx=n.find(x=>x.d>=today)}
+ return{raw,cur,s,nx,why};
+}
+function draw(){
+ const el=$('chart'),W=el.clientWidth,H=270,base=H-30,top=34,n=28,step=W/n,bw=Math.max(5,step*.68),y=k=>k/50*(base-top);
+ const cur=gap(today,START);let o='';
+ for(let i=0;i<n;i++){const m=add(START,(i-14)*7),x=i*step+(step-bw)/2,ran=wkm(m);
+  if(i>=14){const p=P[i-14],t=i===27?8:sum(p.slice(0,3)),l=i===27?0:p[2];
+   if(i<27)o+=`<rect x="${x}" y="${base-y(t)}" width="${bw}" height="${y(t)}" fill="#6f9be0"/><rect x="${x}" y="${base-y(l)}" width="${bw}" height="${y(l)}" fill="#a9c6f5"/>`}
+  if(ran)o+=`<rect x="${i>=14?x+bw*.25:x}" y="${base-y(ran)}" width="${i>=14?bw*.5:bw}" height="${y(ran)}" fill="#fff"/>`;
+  else if(i<14)o+=`<rect x="${x}" y="${base-3}" width="${bw}" height="3" fill="#ff8465"/>`;
+  if([0,13].includes(i)&&ran)o+=`<text x="${i?x+bw-8:x}" y="${base-y(ran)-7}" text-anchor="${i?'end':'start'}" fill="#fff" font-size="14">${ran.toFixed(0)} km</text>`;
+  if(i===24)o+=`<text x="${x+bw}" y="${base-y(47)-7}" text-anchor="end" fill="#fff" font-size="14">47 km peak</text>`}
+ // tower at the finish
+ const cx=W-Math.max(step/2,15),h=base-6,s=h/210;
+ o+=`<g transform="translate(${cx} ${base}) scale(${Math.min(s,.62)} ${s})" fill="#ff8465"><path d="M-24 0C-13-32-7-80-3-168L-1-204H1L3-168C7-80 13-32 24 0H12C9-16-9-16-12 0Z"/><path d="M-19-34H19V-28H-19ZM-11-84H11V-78H-11ZM-5-166H5V-161H-5Z"/></g>`;
+ o+=`<line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="#fff"/>`;
+ const tx=Math.max(0,Math.min(W-16,(cur/7+14)*step));
+ o+=`<line x1="${tx}" x2="${tx}" y1="30" y2="${base}" stroke="#fff" stroke-dasharray="3 4"/><text x="${tx}" y="20" text-anchor="${tx<50?'start':tx>W-50?'end':'middle'}" fill="#fff" font-size="14">Today</text>`;
+ o+=`<text x="0" y="${H-9}" fill="#fff" font-size="14">${W<520?'Run':'What you ran each week'}</text><text x="${W/2+4}" y="${H-9}" fill="#c9dcfb" font-size="14">${W<520?'Plan (pale: long run)':'The plan (pale part is the long run)'}</text><text x="${W}" y="${H-9}" text-anchor="end" fill="#ffb09c" font-size="14">4 Apr</text>`;
+ el.innerHTML=o;
+}
+let S;
+function render(){
+ S=state();const left=gap(RACE,today),{cur,s,nx,why,raw}=S;
+ const wl=left%7?`${left} days`:`${left/7} week${left===7?'':'s'}`;
+ $('title').textContent=left<0?'Paris is done. Recover well.':left===0?'Race day. Enjoy it.':nx?`${wl} to Paris. Next: ${nx.kind.toLowerCase()} ${nx.km}\u00a0km`:`${wl} to Paris`;
+ $('nextp').textContent=nx&&left>=0?`${fmt(nx.d,{weekday:'long',day:'numeric',month:'long'})}. ${nx.note}`:'';
+ const last7=sum(runs.filter(r=>{const g=gap(today,day(r.date));return g>=0&&g<7}).map(r=>r.km));
+ $('why').textContent=left<0?'Take at least a week off running, then restart with short easy runs.':why.join(' ')||(raw<0?`You ran ${wkm(add(START,-7)).toFixed(0)} km this week${wkm(add(START,-14))?'':other.some(o=>{const d=day(o.date);return o.kind==='Ski'&&d>=add(START,-14)&&d<add(START,-7)})?' after a week of skiing':' after none the week before'}. Week 1 is deliberately lighter so your legs catch up.`:`You've run ${last7.toFixed(0)} km in the last 7 days. The plan stands as written.`);
+ $('wkh').textContent=raw<0?'Week 1 starts on Monday':`Week ${cur+1} of 14`;
+ $('days').innerHTML=s.map(x=>`<div class="day ${x.done?'done':x===nx?'nxt':''}"><div class="tag">${esc(fmt(x.d))}${x.done?', done':x===nx?', next':x.d<today&&x.d<asOf?', missed':''}</div><div class="big">${x.km} km</div><h3>${esc(x.kind)}</h3><p>${x.done?`You ran ${x.done.km.toFixed(1)} km at ${mmss(x.done.sec/x.done.km)}/km.`:esc(x.note)}</p></div>`).join('');
+ $('wknote').textContent='Move runs around to fit your week, but keep a day off between them. If you miss one, let it go and do not squeeze it in later.';
+ const end=Math.floor(gap(asOf,START)/7)+(asOf.getDay()===0?1:0),oldest=runs[runs.length-1],lng=runs.reduce((a,b)=>b.km>a.km?b:a,runs[0]);
+ const nW=Math.min(40,Math.max(1,end-Math.floor(gap(day(oldest.date),START)/7)));let none=0,full=0,streak=0,best=0,top=0;
+ for(let i=end-nW;i<end;i++){const m=add(START,i*7),n=between(m,add(m,7)).length;if(!n)none++;if(n>=3){full++;streak++;best=Math.max(best,streak)}else streak=0;top=Math.max(top,wkm(m))}
+ let now3=0;for(let i=end-1;between(add(START,i*7),add(START,i*7+7)).length>=3;i--)now3++;
+ const z=runs.filter(r=>r.zones&&gap(asOf,day(r.date))<=42),zt=[0,1,2].map(k=>sum(z.map(r=>r.zones[k]))),za=sum(zt)||1,easyPc=Math.round(100*zt[0]/za),hardPc=Math.round(100*zt[2]/za);
+ const r=load.ratio;
+ $('says').innerHTML=[
+  [now3>=4?'You have found a rhythm':'Consistency matters most',now3>=4?`That is ${now3} weeks in a row with three runs. Keep it going. It matters more than any single session.`:`In the last ${nW} weeks, ${none} had no runs and ${full} had three or more. Your longest streak of three-run weeks is ${best}. Beating that streak matters more than pace or distance.`],
+  ...(z.length?[[easyPc<65?'Your easy runs are too hard':'Your easy running is easy',`In the last six weeks, ${easyPc}% of your running was under ${easyHr()} bpm and ${hardPc}% was at or above your threshold of ${fit.thrHr}. ${easyPc<65?'Most of it should be easy. Slowing down lets you run more often and recover faster.':'That is what lets you add distance safely.'}`]]:[]),
+  [r>1.5?'Your load has jumped':r>1.3?'Your load is rising fast':'Your load is under control',`COROS puts short-term load at ${load.short} against long-term ${load.long}, a ratio of ${r}. ${r>1.3?'Hold back for a few days before adding more.':'There is room to follow the plan.'}`],
+  ['The long run is the gap to close',`Your longest run is ${lng.km.toFixed(1)} km, on ${fmt(day(lng.date),{day:'numeric',month:'long'})}, and your biggest week is ${top.toFixed(0)} km. ${cur<4?'The plan goes past both by week 5, so use the first weeks to build a habit.':'The plan builds to 29 km, three weeks before the race.'}`]
+ ].map(x=>`<div><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></div>`).join('');
+ const t=fit.thr;$('pred').textContent=fit.mar;$('far').textContent=lng.km.toFixed(1);
+ $('paces').innerHTML=[['Easy and long','Under '+easyHr()+' bpm',`Most of your running. Expect about ${mmss(t+105)} to ${mmss(t+140)}/km. It will feel too slow at first. If your watch and your breathing disagree, trust your breathing.`],['Marathon pace',mmss(goal*60/42.195),'Short stretches from week 7, to learn the rhythm.'],['Tempo',mmss(t+5)+'–'+mmss(t+20),`Comfortably hard. COROS has your threshold at ${mmss(t)}.`]].map(x=>`<div><h3>${x[0]}</h3><div class="big">${x[1]}</div><p>${x[2]}</p></div>`).join('');
+ $('plan').innerHTML=P.map((p,i)=>{const w=week(i);return`<div class="wk ${i===cur?'cur':''}"><b>${i+1}. ${fmt(add(START,i*7),{day:'numeric',month:'short'})}</b><span>${w.map(x=>x.kind==='Race day'?'<b>Marathon, 42.2 km</b>':`${x.kind} ${x.km}`).join(', ')}${p[3]?`<br><small class="soft">Midweek: ${p[3]}</small>`:''}${p[4]&&i<13?`<br><small class="soft">Long run: ${p[4]}</small>`:''}</span><b>${i===13?'Race':sum(p.slice(0,3))+' km'}</b></div>`}).join('');
+ $('runs').innerHTML=runs.slice(0,8).map(r=>`<tr><td>${esc(fmt(day(r.date)))}</td><td>${r.km.toFixed(1)}</td><td>${mmss(r.sec/r.km)}</td><td>${r.hr||'–'}</td></tr>`).join('');
+ draw();
+}
+render();const ro=new ResizeObserver(draw);ro.observe($('chart'));
+$('goal').onchange=e=>{goal=+e.target.value;try{localStorage.setItem('goal',goal)}catch{}render()};
+
+// saved COROS data, refreshed in data.json by a scheduled job
+(async()=>{
+ try{
+  const d=await(await fetch('data.json',{cache:'no-store'})).json();
+  const a=d.runs.filter(r=>/^\d{4}-\d\d-\d\d$/.test(r.date)&&r.km>0&&r.sec>0).sort((x,y)=>y.date<x.date?-1:1);
+  if(!a.length||!/^\d{4}-\d\d-\d\d$/.test(d.updated)||!(d.load.ratio>0)||!(d.fit.thr>0))throw 0;
+  runs=a;load=d.load;fit={thrHr:169,...d.fit};other=d.other||[];asOf=day(d.updated);render();
+  $('status').textContent='COROS log updated '+fmt(asOf,{day:'numeric',month:'long',year:'numeric'})+'.';
+ }catch{$('status').textContent='Could not load the latest log. Showing the one saved on 27 December 2026.'}
+})();
+
+}
+</script></body></html>
