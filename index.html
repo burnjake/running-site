@@ -3,78 +3,89 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Paris marathon coach</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#27160f;--panel:#382016;--line:#63402b;--ink:#f0dfc4;--soft:#bfa587;--amber:#e9a83a;--rust:#cf6a36;--moss:#a3ab5c;--berry:#e0705c}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:15px/1.6 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-variant-ligatures:none}
-h1,h2,h3,p{margin:0;font-size:inherit}
-p{max-width:68ch}.soft,small{color:var(--soft)}small{font-size:13px}
-nav{position:sticky;top:0;z-index:1;background:var(--panel);border-bottom:1px solid var(--line)}
-nav div{display:flex;max-width:1000px;margin:auto;padding:0 clamp(0px,2vw,20px)}
-nav button{flex:0 1 auto;min-height:48px;padding:0 18px;border:0;background:none;color:var(--soft);font:inherit;cursor:pointer}
-nav i{font-style:normal;color:var(--rust);margin-right:8px}
-nav button:hover{color:var(--ink)}
-nav [aria-selected=true]{background:var(--amber);color:var(--bg);font-weight:700}nav [aria-selected=true] i{color:var(--bg)}
-main{flex:1;width:100%;max-width:1000px;margin:auto;padding:clamp(24px,5vw,48px) clamp(16px,4vw,38px)}
-section:focus{outline:none}:focus-visible,section:focus-visible{outline:2px solid var(--amber);outline-offset:3px}nav button:focus-visible{outline-offset:-4px;outline-color:var(--ink)}
-h1{font-size:clamp(25px,4.6vw,38px);line-height:1.25;font-weight:700;color:var(--amber);text-wrap:balance;margin-bottom:12px}
-h2{font-size:21px;line-height:1.35;font-weight:700;color:var(--amber);margin-bottom:10px}
-h3{font-weight:700;color:var(--moss)}
-#why{margin-top:14px}#wkh{margin-top:44px}
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:18px 0}
-.day{border:1px solid var(--line);padding:16px 18px}.day.nxt{border-color:var(--amber);background:var(--panel)}.day.done{border-color:var(--moss)}
-.tag{color:var(--soft)}.nxt .tag{color:var(--amber)}.done .tag{color:var(--moss)}
-.big{font-size:27px;line-height:1.4;font-weight:700}
-.says{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 40px;margin-top:40px}
-select{font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--soft);border-radius:0;min-height:44px;padding:0 10px}
-.key{display:flex;flex-wrap:wrap;gap:4px 24px;margin:14px 0 18px;color:var(--soft)}.key span::before{content:"";display:inline-block;width:18px;height:12px;margin-right:9px;background:var(--c)}
-.row{display:grid;grid-template-columns:var(--cols);gap:0 18px;align-items:center;padding:5px 0}
-#logRows{--cols:7ch minmax(0,1fr) 16ch}#planRows{--cols:12ch minmax(0,1fr) 7ch}
-.row>:nth-child(3){text-align:right}.wn{color:var(--rust)}.race>:nth-child(3){color:var(--berry);font-weight:700}
-.bar{display:flex;height:18px}.bar i{height:100%;background:var(--c);-webkit-mask:repeating-linear-gradient(90deg,#000 0 8px,#0000 8px 10px);mask:repeating-linear-gradient(90deg,#000 0 8px,#0000 8px 10px)}
-.row.now{background:var(--panel);box-shadow:-10px 0 var(--panel),10px 0 var(--panel)}.row.now>:first-child{color:var(--amber);font-weight:700}
-.what{grid-column:2/-1;color:var(--soft);font-size:13px;text-align:left!important;padding-bottom:7px}
-table{width:100%;max-width:620px;border-collapse:collapse;margin-top:14px}th{color:var(--moss)}td,th{text-align:right;padding:8px 0;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}
-#p-notes p{margin-bottom:16px}a{color:var(--amber)}
-footer{border-top:1px solid var(--line);background:var(--panel);color:var(--soft);font-size:13px}
-footer div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 24px;max-width:1000px;margin:auto;padding:9px clamp(16px,4vw,38px)}
-@media(max-width:700px){nav button{flex:1 1 auto;padding:0 4px;font-size:14px}nav i,.keys{display:none}.cols,.says{grid-template-columns:minmax(0,1fr)}#logRows{--cols:7ch minmax(0,1fr) 14ch}#planRows{--cols:7ch minmax(0,1fr) 6ch}.row{gap:0 10px}.wn{display:none}.what{grid-column:1/-1}}
+:root{color-scheme:dark;--bg:#1d1a22;--card:#29252f;--ink:#e9e3e8;--soft:#b2a9b6;--line:#433d4c;--blue:#8f78ad;--pale:#54466a;--deep:#cdb9df;--wash:#3d2f4d;--easy:#517d5a;--mid:#8a6f36;--hard:#ad525d;--race:#d0727b}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+h1,h2,h3,p,ol{margin:0;padding:0;font-size:inherit}p{max-width:68ch}.soft{color:var(--soft)}
+nav{position:sticky;top:0;z-index:2;background:var(--card);border-bottom:1px solid var(--line)}
+nav div{display:flex;max-width:1080px;margin:auto;padding:0 clamp(4px,2vw,16px)}
+nav button{min-height:50px;padding:0 16px;border:0;border-bottom:3px solid #0000;background:none;color:var(--soft);font:inherit;font-weight:500;cursor:pointer}nav button:hover{color:var(--ink)}
+nav [aria-selected=true]{color:var(--deep);border-color:var(--deep);font-weight:600}
+main{flex:1;width:100%;max-width:1080px;margin:auto;padding:clamp(16px,3vw,32px) clamp(16px,3vw,32px) 48px}
+section{display:grid;gap:clamp(16px,2.4vw,24px)}section:focus{outline:none}:focus-visible,section:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+.card{background:var(--card);border-radius:14px;padding:clamp(18px,2.6vw,28px)}
+h2{font-size:22px;line-height:1.25;font-weight:600;margin-bottom:6px;text-wrap:balance}h3{font-weight:600}
+.hero{background:var(--wash);border-radius:14px;padding:clamp(20px,3.4vw,36px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 40px;align-items:end}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.08;font-weight:700;text-wrap:balance;margin:4px 0 12px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}.facts li{background:color-mix(in srgb,var(--card) 62%,var(--wash));border-radius:8px;padding:6px 12px;font-weight:500}
+.count{text-align:right;line-height:1.1}.count b{display:block;font-size:clamp(44px,8vw,80px);line-height:.95;font-weight:700;color:var(--deep)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 24px}
+.track{position:relative;height:10px;border-radius:5px;background:var(--line);margin:10px 0}.track i{position:absolute;inset-block:0;border-radius:5px}.track .pin{width:4px;inset-block:-5px;margin-left:-2px;background:var(--ink);border-radius:2px}
+.days{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:16px 0}
+.days li{border-radius:10px;padding:12px;background:color-mix(in srgb,var(--bg) 75%,var(--card));min-height:136px}.days .run{background:color-mix(in srgb,var(--wash) 62%,var(--card))}.days .nxt{background:var(--deep);color:var(--bg)}.days .done{background:color-mix(in srgb,var(--easy) 30%,var(--card))}
+.days b{display:block;font-size:24px;line-height:1.3;font-weight:700}.days span{display:block}.days small{font-size:14px;line-height:1.35;display:block}.days .rest{color:var(--soft)}
+.gauges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,24px)}
+.gauges .v{font-size:32px;font-weight:700;line-height:1.15}.gauges .v small{font-size:16px;font-weight:500;color:var(--soft)}
+.scale{display:flex;justify-content:space-between;color:var(--soft);font-size:14px;margin-bottom:10px}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px;margin:12px 0;max-width:none;color:var(--soft);font-size:15px}.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px;background:var(--c)}
+.easy{--c:var(--easy)}.mid{--c:var(--mid)}.hard{--c:var(--hard)}.k1{--c:var(--blue)}.k2{--c:var(--pale)}.k3{--c:var(--ink)}.kx{--c:repeating-linear-gradient(45deg,var(--soft) 0 1px,var(--line) 1px 5px)}
+.chart{position:relative;display:flex;gap:clamp(3px,.8vw,10px);height:250px;margin:26px 0 46px;padding-left:30px}
+.chart>i{position:absolute;inset-inline:0;border-top:1px solid var(--line);color:var(--soft);font:13px/1 Figtree,sans-serif}.chart>i::before{content:attr(data-v);position:absolute;left:0;top:-15px}
+.col{position:relative;flex:1;align-items:stretch;display:flex;flex-direction:column;justify-content:flex-end;height:100%;padding:0;border:0;background:none;color:inherit;font:inherit}
+button.col{cursor:pointer;border-radius:6px 6px 0 0}button.col:hover{background:color-mix(in srgb,var(--wash) 35%,var(--card))}.col[aria-pressed=true]{background:color-mix(in srgb,var(--wash) 62%,var(--card))}
+.col u,.col b{flex:none}.col u{display:block;width:100%;background:var(--c);text-decoration:none}.col u:first-of-type{border-radius:4px 4px 0 0}.col b{font-size:14px;font-weight:600;text-align:center;line-height:1.5}
+.col em{position:absolute;top:calc(100% + 6px);inset-inline:-8px;text-align:center;font:13px/1.25 Figtree,sans-serif;color:var(--soft);white-space:pre}.col[aria-pressed=true] em{color:var(--ink);font-weight:700}
+.col s{position:absolute;bottom:0;left:30%;width:40%;background:var(--ink);border-radius:2px 2px 0 0}
+.eff{display:grid;grid-template-columns:74px minmax(0,1fr) 62px;gap:7px 12px;align-items:center;margin-top:10px}.eff>:nth-child(3n){text-align:right}
+.stack{display:flex;gap:2px;height:18px}.stack i{background:var(--c);border-radius:3px;font:600 14px/30px Figtree,sans-serif;text-align:center;overflow:hidden;white-space:nowrap}.big .stack{height:30px}
+.eff.big{grid-template-columns:104px minmax(0,1fr);margin:14px 0 20px}.eff.big>:nth-child(3n){text-align:left}
+table{width:100%;border-collapse:collapse}th{font-weight:500;color:var(--soft)}td,th{text-align:right;padding:10px 0 10px 14px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left;padding-left:0}tr.now td{background:color-mix(in srgb,var(--wash) 62%,var(--card))}
+td,th{white-space:nowrap}td .stack{height:12px;margin-top:4px}td.d{width:38%}.chip,.stack i,.hr i{color:#fff}.chip{display:inline-block;border-radius:6px;padding:2px 9px;background:var(--c)}
+.detail{border-top:1px solid var(--line);padding-top:18px}.detail li{display:grid;grid-template-columns:104px 74px minmax(0,1fr);gap:0 12px;padding:8px 0}.detail ol{list-style:none}
+select,.more{font:inherit;font-weight:600;min-height:44px;padding:0 14px;border:1px solid var(--soft);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}.more{margin-top:18px}
+.hr{display:flex;height:44px;border-radius:8px;overflow:hidden;margin:16px 0 6px}.hr i{background:var(--c);font:600 15px/44px Figtree,sans-serif;text-align:center}
+.hrs{position:relative;height:24px;color:var(--soft);font-size:14px}.hrs span{position:absolute;transform:translateX(-50%)}
+#p-notes p+p{margin-top:14px}a{color:var(--deep)}footer{color:var(--soft);font-size:14px}footer div{max-width:1080px;margin:auto;padding:0 clamp(16px,3vw,32px) 28px}
+@media(max-width:760px){nav div{justify-content:space-between}nav button{padding:0 5px;font-size:15px}.gauges{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr)}.count{text-align:left;display:flex;align-items:baseline;gap:10px}.count b{font-size:44px}
+.days{grid-template-columns:minmax(0,1fr);gap:6px}.days li{min-height:0;display:grid;grid-template-columns:84px 74px minmax(0,1fr);align-items:center;gap:0 8px;padding:10px 14px}.days b{font-size:20px}.days .rest{padding-block:5px;background:none}.days small{grid-column:3}
+.chart{height:210px;padding-left:22px}.col b{font-size:12px}.col em{font-size:12px}.detail li{grid-template-columns:88px 58px minmax(0,1fr)}td,th{padding-left:8px}.wd{display:none}.detail .soft{grid-column:1/-1}.eff.big{grid-template-columns:92px minmax(0,1fr)}}
 </style></head><body>
-<nav><div role="tablist" aria-label="Sections"><button role="tab" id="t-week" aria-controls="p-week" aria-selected="true" tabindex="0"><i>1</i>Week</button><button role="tab" id="t-log" aria-controls="p-log" aria-selected="false" tabindex="-1"><i>2</i>Log</button><button role="tab" id="t-plan" aria-controls="p-plan" aria-selected="false" tabindex="-1"><i>3</i>Plan</button><button role="tab" id="t-paces" aria-controls="p-paces" aria-selected="false" tabindex="-1"><i>4</i>Paces</button><button role="tab" id="t-runs" aria-controls="p-runs" aria-selected="false" tabindex="-1"><i>5</i>Runs</button><button role="tab" id="t-notes" aria-controls="p-notes" aria-selected="false" tabindex="-1"><i>6</i>Notes</button></div></nav>
+<nav><div role="tablist" aria-label="Sections"><button role="tab" id="t-week" aria-controls="p-week" aria-selected="true" tabindex="0">Week</button><button role="tab" id="t-progress" aria-controls="p-progress" aria-selected="false" tabindex="-1">Progress</button><button role="tab" id="t-plan" aria-controls="p-plan" aria-selected="false" tabindex="-1">Plan</button><button role="tab" id="t-paces" aria-controls="p-paces" aria-selected="false" tabindex="-1">Paces</button><button role="tab" id="t-runs" aria-controls="p-runs" aria-selected="false" tabindex="-1">Runs</button><button role="tab" id="t-notes" aria-controls="p-notes" aria-selected="false" tabindex="-1">Notes</button></div></nav>
 <main>
 <section role="tabpanel" id="p-week" aria-labelledby="t-week" tabindex="0">
-<h1 id="title">Paris marathon coach</h1><p id="nextp"></p><p id="why" class="soft"></p>
-<h2 id="wkh">This week</h2><div class="cols" id="days"></div><p id="wknote" class="soft"></p>
+<div class="hero"><div><p id="when"></p><h1 id="title">Paris marathon coach</h1><p id="nextp"></p><ul class="facts" id="facts"></ul></div><p class="count" id="count"></p></div>
+<div class="card"><div class="head"><h2 id="wkh">This week</h2><p id="wkp" class="soft"></p></div><div class="track" id="wkbar"></div><ol class="days" id="days"></ol><p id="why"></p><p id="wknote" class="soft" style="margin-top:8px"></p></div>
+<div class="gauges" id="gauges"></div>
 </section>
-<section role="tabpanel" id="p-log" aria-labelledby="t-log" tabindex="0" hidden>
-<h2>What you ran in the last 14 weeks</h2>
-<p class="key"><span style="--c:var(--moss)">3 or more runs</span><span style="--c:var(--rust)">1 or 2 runs</span></p>
-<div id="logRows"></div><div class="says" id="says"></div>
+<section role="tabpanel" id="p-progress" aria-labelledby="t-progress" tabindex="0" hidden>
+<div class="card"><h2 id="h-steady"></h2><p id="p-steady" class="soft"></p><div class="chart" id="logRows" role="img"></div><p class="key" style="margin:0"><span class="k1">3 or more runs</span><span class="k2">1 or 2 runs</span></p></div>
+<div class="card"><h2 id="h-effort"></h2><p id="p-effort" class="soft"></p><div class="eff big" id="mix"></div><h3>Time at each effort, by run</h3><p class="key"><span class="easy">Easy</span><span class="mid">Moderate</span><span class="hard">Hard</span></p><div class="eff" id="efforts"></div></div>
 </section>
 <section role="tabpanel" id="p-plan" aria-labelledby="t-plan" tabindex="0" hidden>
-<h2>14 weeks to race day</h2><p>Three runs a week, built around two cross-training weeks (4 and 9), with a taper from week 12.</p>
-<p class="key"><span style="--c:var(--amber)">Long run</span><span style="--c:var(--rust)">Other runs</span></p>
-<div id="planRows"></div>
+<div class="card"><h2 id="h-plan">The distance builds to 45 km, then eases off for the race</h2><p class="soft">Kilometres planned each week. Choose a week to see its runs.</p><div class="chart" id="planRows" role="group" aria-label="Planned weeks"></div><p class="key" id="plankey"></p><div class="detail" id="detail" aria-live="polite"></div></div>
+<div class="card"><h2>Every week</h2><table><thead><tr><th>Week</th><th>Long run</th><th>Total</th></tr></thead><tbody id="weeks"></tbody></table></div>
 </section>
 <section role="tabpanel" id="p-paces" aria-labelledby="t-paces" tabindex="0" hidden>
-<h2>Run these paces</h2>
-<label for="goal">Working goal </label><select id="goal"><option value="275">4:35</option><option value="285">4:45</option><option value="300" selected>5:00</option><option value="315">5:15</option></select>
-<div class="cols" id="paceCards"></div>
-<p class="soft">COROS predicts <span id="pred"></span> for the marathon, but that assumes endurance your log does not show yet: your longest run is <span id="far"></span> km. 5:00 is the safer working goal. Settle on a goal after the 21 km run in week 7.</p>
+<div class="card"><h2>Run most of your kilometres in the green</h2><p class="soft">Heart rate in beats per minute. If your watch and your breathing disagree, trust your breathing.</p><div class="hr" id="hr"></div><div class="hrs" id="hrs"></div></div>
+<div class="card"><h2>Pace for each kind of run</h2><table><thead><tr><th>Run</th><th>Pace per km</th><th>You can say</th></tr></thead><tbody id="paceCards"></tbody></table></div>
+<div class="card"><div class="head"><h2>Race day at an even pace</h2><p><label for="goal">Goal </label><select id="goal"><option value="275">4:35</option><option value="285">4:45</option><option value="300" selected>5:00</option><option value="315">5:15</option></select></p></div><table><thead><tr><th>10 km</th><th>Halfway</th><th>30 km</th><th>Finish</th></tr></thead><tbody id="splits"></tbody></table>
+<p class="soft" style="margin-top:16px">COROS predicts <span id="pred"></span>, but that assumes endurance your log does not show yet: your longest run is <span id="far"></span> km. 5:00 is the safer working goal. Settle on one after the 21 km run in week 7.</p></div>
 </section>
 <section role="tabpanel" id="p-runs" aria-labelledby="t-runs" tabindex="0" hidden>
-<h2>Recent runs</h2><table><thead><tr><th>Date</th><th>km</th><th>Pace</th><th>Avg HR</th></tr></thead><tbody id="runRows"></tbody></table>
+<div class="card"><h2>Your runs</h2><p class="key"><span class="easy">Easy</span><span class="mid">Moderate</span><span class="hard">Hard</span></p><table><thead><tr><th>Date</th><th>Distance</th><th>Pace</th><th>Avg bpm</th></tr></thead><tbody id="runRows"></tbody></table><button class="more" id="more"></button></div>
 </section>
 <section role="tabpanel" id="p-notes" aria-labelledby="t-notes" tabindex="0" hidden>
-<h2>Before you trust it</h2>
+<div class="card"><h2>Before you trust it</h2>
 <p>This is general training guidance, not medical advice. Skip a run if pain changes how you run, and see a professional if it lasts more than a few days. Get chest pain, fainting or unusual breathlessness checked urgently.</p>
 <p>On runs longer than about 90 minutes, practise the food and drink you plan to use on race day.</p>
-<p>Race date used: Sunday 4 April 2027, as reported by <a href="https://www.redbull.com/fr-fr/marathon-paris-2027">Red Bull France</a>. At least one listing says 11 April, so check your race entry.</p>
+<p>Easy means under 89% of your threshold heart rate, and hard means at or above it. COROS estimates the threshold, so treat the limits as a guide.</p>
+<p>The healthy range for training load and the 80% guide for easy running are common rules of thumb, not personal advice.</p>
+<p>Race date used: Sunday 4 April 2027, as reported by <a href="https://www.redbull.com/fr-fr/marathon-paris-2027">Red Bull France</a>. At least one listing says 11 April, so check your race entry.</p></div>
 </section>
 </main>
-<footer><div><span id="status">Showing the log saved on 27 December 2026.</span><span class="keys">Press 1 to 6 or the arrow keys to switch tabs</span></div></footer>
+<footer><div id="status">Showing the log saved on 27 December 2026.</div></footer>
 <script>
 {
 const $=i=>document.getElementById(i),D=864e5;
@@ -137,26 +148,47 @@ function state(){
  if(raw>=0&&P[cur].cross)why=['This is a cross-training week, so there is no running to fit in.'];
  return{raw,cur,s,nx,why};
 }
-const bar=(parts,max)=>`<span class="bar">${parts.map(([km,c])=>`<i style="width:${(100*km/max).toFixed(1)}%;--c:var(--${c})"></i>`).join('')}</span>`;
-function bars(cur){
- const now=Math.floor(gap(today,START)/7),label=i=>fmt(add(START,i*7),{day:'numeric',month:'short'});
- const past=[...Array(14).keys()].map(k=>{const i=now-13+k,m=add(START,i*7);return{i,km:wkm(m),n:between(m,add(m,7)).length,cross:!!P[i]?.cross}}),most=Math.max(1,...past.map(w=>w.km));
- $('logRows').innerHTML=past.map(w=>`<div class="row"><span>${label(w.i)}</span>${bar([[w.km,w.n>=3?'moss':'rust']],most)}<span${w.n?'':' class="soft"'}>${w.n?`${w.km.toFixed(0)} km, ${w.n} run${w.n>1?'s':''}`:w.cross?'cross-training':w.i===now?'none yet':'no runs'}</span></div>`).join('');
- const peak=Math.max(...P.slice(0,13).map((p,i)=>planned(i)));
- $('planRows').innerHTML=P.map((p,i)=>{const race=i===13,l=longOf(i),ran=wkm(add(START,i*7));
-  const what=p.cross?'Cross-training, no running':p.runs.map(x=>x[2]==='Race day'?'Marathon, 42.2 km':`${x[2]} ${x[1]}${x[3]&&x[2]!=='Easy'?` (${x[3]})`:''}`).join(', ');
-  return`<div class="row ${i===cur&&now>=0?'now':''} ${race?'race':''}"><span><span class="wn">W${String(i+1).padEnd(3,'\u00a0')} </span>${label(i)}</span>${race||p.cross?'<span></span>':bar([[l,'amber'],[planned(i)-l,'rust']],peak)}<span>${race?'Race':p.cross?'–':planned(i)+' km'}</span><span class="what">${what}${ran?`. You ran ${ran.toFixed(0)} km`:''}</span></div>`}).join('');
+const axis=(max,step)=>{let o='';for(let v=0;v<=max;v+=step)o+=`<i style="bottom:${100*v/max}%" data-v="${v}"></i>`;return o};
+// day number under every column, month where it changes
+const tick=(d,prev)=>`<em>${d.getDate()}\n${(prev?prev.getMonth()!==d.getMonth():add(d,7).getMonth()===d.getMonth())?fmt(d,{month:'short'}):' '}</em>`;
+const stack=z=>{const a=sum(z)||1;return`<span class="stack">${['easy','mid','hard'].map((c,i)=>z[i]?`<i class="${c}" style="width:${100*z[i]/a}%"></i>`:'').join('')}</span>`};
+const hm=s=>`${Math.floor(Math.round(s/60)/60)}:${String(Math.round(s/60)%60).padStart(2,'0')}`;
+const span=(a,b)=>b<5400?`${Math.round(a/60)} to ${Math.round(b/60)} min`:`${hm(a)} to ${hm(b)} hours`;
+let picked=null,all=false;
+function charts(cur){
+ const now=Math.floor(gap(today,START)/7),mon=i=>add(START,i*7);
+ const past=[...Array(14).keys()].map(k=>{const i=now-13+k;return{i,km:wkm(mon(i)),n:between(mon(i),mon(i+1)).length}}),top=Math.max(30,Math.ceil(Math.max(...past.map(w=>w.km))/10)*10);
+ $('logRows').innerHTML=axis(top,10)+past.map((w,k)=>`<div class="col">${w.n?`<b>${w.km.toFixed(0)}</b><u class="${w.n>=3?'k1':'k2'}" style="height:${100*w.km/top}%"></u>`:''}${tick(mon(w.i),k&&mon(w.i-1))}</div>`).join('');
+ $('logRows').setAttribute('aria-label','Kilometres per week: '+past.map(w=>`${fmt(mon(w.i),{day:'numeric',month:'short'})} ${w.km.toFixed(0)}`).join(', '));
+ const sel=picked??cur;let any=false;
+ $('planRows').innerHTML=axis(50,10)+P.map((p,i)=>{const race=i===13,l=race?42.2:longOf(i),t=planned(i),ran=wkm(mon(i));any||=ran>0;const h=v=>100*v/50;
+  return`<button class="col" data-w="${i}" aria-pressed="${i===sel}" aria-label="Week ${i+1}, ${race?'race week':p.cross?'cross-training':Math.round(t)+' km'}">${p.cross?`<u class="kx" style="height:${h(12)}%"></u>`:`<b>${race?'Race':t}</b><u class="k2" style="height:${h(t-l)}%"></u><u style="--c:var(--${race?'race':'blue'});border-radius:0;height:${h(l)}%"></u>`}${ran?`<s style="height:${h(ran)}%"></s>`:''}${tick(mon(i),i&&mon(i-1))}</button>`}).join('');
+ $('plankey').innerHTML='<span class="k1">Long run</span><span class="k2">Other runs</span><span class="kx">Cross-training</span>'+(any?'<span class="k3">What you ran</span>':'');
+ const w=week(sel),p=P[sel];
+ $('detail').innerHTML=`<h3>Week ${sel+1}, from ${fmt(mon(sel),{day:'numeric',month:'long'})}${sel===cur&&now>=0?' (this week)':''}</h3>${p.cross?`<p>${esc(p.cross)}</p>`:`<ol>${w.map(x=>`<li><span>${fmt(x.d,{weekday:'short',day:'numeric',month:'short'})}</span><b>${x.km} km</b><span>${x.kind}<br><span class="soft">${esc(x.note)}</span></span></li>`).join('')}</ol>`}${p.tip?`<p class="soft">${esc(p.tip)}</p>`:''}`;
+ $('weeks').innerHTML=P.map((p,i)=>`<tr${i===cur&&now>=0?' class="now"':''}><td>${i+1}. ${fmt(mon(i),{day:'numeric',month:'short'})}</td><td>${i===13?'Marathon':p.cross?'Cross-training':longOf(i)+' km'}</td><td>${i===13?'Race':p.cross?'–':planned(i)+' km'}</td></tr>`).join('');
 }
+$('planRows').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;picked=+b.dataset.w;charts(S.cur);$('planRows').querySelector(`[data-w="${picked}"]`).focus()};
+$('more').onclick=()=>{all=!all;render()};
 let S;
 function render(){
  S=state();const left=gap(RACE,today),{cur,s,nx,why,raw}=S;
  const wl=left%7?`${left} days`:`${left/7} week${left===7?'':'s'}`;
- $('title').textContent=left<0?'Paris is done. Recover well.':left===0?'Race day. Enjoy it.':nx?`${wl} to Paris. Next: ${nx.kind.toLowerCase()} ${nx.km}\u00a0km`:`${wl} to Paris`;
- $('nextp').textContent=nx&&left>=0?`${fmt(nx.d,{weekday:'long',day:'numeric',month:'long'})}. ${nx.note}`:'';
+ $('when').textContent=nx&&left>0?`Next run, ${fmt(nx.d,{weekday:'long',day:'numeric',month:'long'})}`:'';
+ $('title').textContent=left<0?'Paris is done. Recover well.':left===0?'Race day. Enjoy it.':nx?nx.kind==='Race day'?'Next up: the marathon':`${nx.kind} run, ${nx.km}\u00a0km`:'Paris is close';
+ $('nextp').textContent=nx&&left>=0?nx.note:'';
+ $('count').innerHTML=left>0?`<b>${left}</b>days to Paris`:'';
+ const slow=nx&&(nx.kind==='Easy'||nx.kind==='Long')&&left>0,top2=nx?.kind==='Long'?easyHr()+5:easyHr();
+ $('facts').innerHTML=slow?[`Under ${top2} bpm`,`About ${mmss(fit.thr+105)} to ${mmss(fit.thr+140)} per km`,`Roughly ${span(nx.km*(fit.thr+105),nx.km*(fit.thr+140))}`].map(x=>`<li>${x}</li>`).join(''):'';
  const last7=sum(runs.filter(r=>{const g=gap(today,day(r.date));return g>=0&&g<7}).map(r=>r.km));
  $('why').textContent=left<0?'Take at least a week off running, then restart with short easy runs.':why.join(' ')||(raw<0?`You ran ${wkm(add(START,-7)).toFixed(0)} km this week${wkm(add(START,-14))?'':other.some(o=>{const d=day(o.date);return o.kind==='Ski'&&d>=add(START,-14)&&d<add(START,-7)})?' after a week of skiing':' after none the week before'}. Week 1 is deliberately lighter so your legs catch up.`:cur>0&&P[cur-1].cross?'Last week was cross-training, so this week starts gently and builds to the long run.':`You've run ${last7.toFixed(0)} km in the last 7 days. The plan stands as written.`);
  $('wkh').textContent=raw<0?'Week 1 starts on Monday':`Week ${cur+1} of 14`;
- $('days').innerHTML=P[cur].cross?`<div class="day nxt"><div class="tag">All week</div><div class="big">No running</div><h3>Cross-training</h3><p>${P[cur].cross}</p></div>`:s.map(x=>`<div class="day ${x.done?'done':x===nx?'nxt':''}"><div class="tag">${esc(fmt(x.d))}${x.done?', done':x===nx?', next':x.d<today&&x.d<asOf?', missed':''}</div><div class="big">${x.km} km</div><h3>${esc(x.kind)}</h3><p>${x.done?`You ran ${x.done.km.toFixed(1)} km at ${mmss(x.done.sec/x.done.km)}/km.`:esc(x.note)}</p></div>`).join('');
+ const mon=add(START,cur*7),did=wkm(mon),goalKm=sum(s.map(x=>x.km));
+ $('wkp').textContent=P[cur].cross?'Cross-training week':raw<0?`${goalKm} km planned`:`${did.toFixed(0)} of ${goalKm} km done`;
+ $('wkbar').innerHTML=P[cur].cross?'':`<i style="width:${Math.min(100,100*did/goalKm)}%;background:var(--blue)"></i>`;
+ $('days').innerHTML=[...Array(7).keys()].map(k=>{const d=add(mon,k),x=s.find(x=>+x.d===+d),t=fmt(d,{weekday:'short',day:'numeric'})+(+d===+today?', today':'');
+  if(P[cur].cross)return`<li class="run"><span>${t}</span><small>Cross-training</small></li>`;
+  return x?`<li class="${x.done?'done':x===nx?'nxt':'run'}"><span>${t}</span><b>${x.km} km</b><small>${x.kind}${x.done?`<br>Done: ${x.done.km.toFixed(1)} km`:x===nx?'<br>Next':x.d<today&&x.d<asOf?'<br>Missed':''}</small></li>`:`<li class="rest"><span>${t}</span><small>Rest</small></li>`}).join('');
  $('wknote').textContent=(P[cur].tip?P[cur].tip+' ':'')+(P[cur].cross?'':'Move runs around to fit your week, but keep a day off between them. If you miss one, let it go and do not squeeze it in later.');
  const end=Math.floor(gap(asOf,START)/7)+(asOf.getDay()===0?1:0),oldest=runs[runs.length-1],lng=runs.reduce((a,b)=>b.km>a.km?b:a,runs[0]);
  const kept=i=>between(add(START,i*7),add(START,i*7+7)).length>=(i>=0&&i<14?Math.min(3,P[i].runs.length):3);
@@ -165,23 +197,35 @@ function render(){
  let now3=0;for(let i=end-1;i>end-nW&&kept(i);i--)now3++;
  const z=runs.filter(r=>r.zones&&gap(asOf,day(r.date))<=42),zt=[0,1,2].map(k=>sum(z.map(r=>r.zones[k]))),za=sum(zt)||1,easyPc=Math.round(100*zt[0]/za),hardPc=Math.round(100*zt[2]/za);
  const r=load.ratio;
- $('says').innerHTML=[
-  [now3>=4?'You have found a rhythm':'Consistency matters most',now3>=4?`That is ${now3} weeks in a row on plan. Keep it going. It matters more than any single session.`:`In the last ${nW} weeks, ${none} had no runs and ${full} had three or more. Your longest streak of steady weeks is ${best}. Beating that streak matters more than pace or distance.`],
-  ...(z.length?[[easyPc<65?'Your easy runs are too hard':'Your easy running is easy',`In the last six weeks, ${easyPc}% of your running was under ${easyHr()} bpm and ${hardPc}% was at or above your threshold of ${fit.thrHr}. ${easyPc<65?'Most of it should be easy. Slowing down lets you run more often and recover faster.':'That is what lets you add distance safely.'}`]]:[]),
-  [r>1.5?'Your load has jumped':r>1.3?'Your load is rising fast':'Your load is under control',`COROS puts short-term load at ${load.short} against long-term ${load.long}, a ratio of ${r}. ${r>1.3?'Hold back for a few days before adding more.':'There is room to follow the plan.'}`],
-  ['The long run is the gap to close',`Your longest run is ${lng.km.toFixed(1)} km, on ${fmt(day(lng.date),{day:'numeric',month:'long'})}, and your biggest week is ${top.toFixed(0)} km. ${cur<4?'The plan goes past both by week 6, so use the first weeks to build a habit.':'The plan builds to 27 km, three weeks before the race.'}`]
- ].map(x=>`<div><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></div>`).join('');
+ const put=(k,h,p)=>{$('h-'+k).textContent=h;$('p-'+k).textContent=p};
+ put('steady',now3>=4?`${now3} weeks in a row on plan`:`You ran in ${14-[...Array(14).keys()].filter(k=>!wkm(add(START,(Math.floor(gap(today,START)/7)-k)*7))).length} of the last 14 weeks`,now3>=4?'Keep it going. It matters more than any single session.':`Regular weeks matter more than pace or distance. Your longest streak of steady weeks is ${best}, so beat that first.`);
+ put('effort',!z.length?'No heart-rate data yet':easyPc<65?`Only ${easyPc}% of your recent running was easy`:`${easyPc}% of your recent running was easy`,easyPc<65?`Most of it should be. Slowing down to under ${easyHr()} bpm lets you run more often and recover faster.`:'That is what lets you add distance safely.');
+ const mid=100-easyPc-hardPc,lab=v=>v>=14?`${v}%`:'';
+ $('mix').innerHTML=z.length?`<span>Last 6 weeks</span><span class="stack">${[['easy',easyPc],['mid',mid],['hard',hardPc]].map(([c,v])=>`<i class="${c}" style="width:${v}%">${lab(v)}</i>`).join('')}</span><span>Aim for</span><span class="stack"><i class="easy" style="width:80%">about 80% easy</i><i class="mid" style="width:20%"></i></span>`:'';
+ $('efforts').innerHTML=runs.filter(r=>r.zones).slice(0,10).map(r=>`<span>${fmt(day(r.date),{day:'numeric',month:'short'})}</span>${stack(r.zones)}<span>${r.km.toFixed(1)} km</span>`).join('');
+ const recent=Math.max(0,...runs.filter(r=>gap(today,day(r.date))<=42).map(r=>r.km)),peakL=27,pc=(v,a,b)=>Math.max(0,Math.min(100,100*(v-a)/(b-a)));
+ const G=(h,v,track,lo,hi,p)=>`<div class="card"><h3>${h}</h3><p class="v">${v}</p><div class="track">${track}</div><div class="scale"><span>${lo}</span><span>${hi}</span></div><p class="soft">${p}</p></div>`;
+ const band=(a,b)=>`<i style="left:${a}%;width:${b-a}%;background:var(--easy)"></i>`,pin=x=>`<i class="pin" style="left:${x}%"></i>`,fill=x=>`<i style="width:${x}%;background:var(--blue)"></i>`;
+ $('gauges').innerHTML=G('Training load',`${r} <small>${r>1.5?'jumped':r>1.3?'rising fast':r<.8?'low':'in the healthy range'}</small>`,band(pc(.8,.4,2),pc(1.3,.4,2))+pin(pc(r,.4,2)),'Less than usual','Much more than usual',`This week against your usual. The green range is 0.8 to 1.3. ${r>1.3?'Hold back for a few days before adding more.':r<.8?'There is room to build up again, gently.':'There is room to follow the plan.'}`)
+ +G('Easy running',z.length?`${easyPc}% <small>${easyPc<65?'too little':'on track'}, last 6 weeks</small>`:'–',band(75,100)+pin(easyPc),'None','All of it',`Aim for about 80%, under ${easyHr()} bpm.`)
+ +G('Longest recent run',`${recent.toFixed(1)} km <small>in the last 6 weeks</small>`,fill(100*Math.min(1,recent/peakL)),'0 km',`${peakL} km, longest in the plan`,`Your longest on record is ${lng.km.toFixed(1)} km, on ${fmt(day(lng.date),{day:'numeric',month:'long'})}.`)
+ +G('Steady weeks in a row',`${now3} <small>best so far: ${best}</small>`,fill(100*Math.min(1,now3/14)),'0','14 weeks','A steady week has three runs, or follows the plan.');
  const t=fit.thr;$('pred').textContent=fit.mar;$('far').textContent=lng.km.toFixed(1);
- $('paceCards').innerHTML=[['Easy and long','Under '+easyHr()+' bpm',`Most of your running. Expect about ${mmss(t+105)} to ${mmss(t+140)}/km. It will feel too slow at first. If your watch and your breathing disagree, trust your breathing.`],['Marathon pace',mmss(goal*60/42.195),'Short stretches from week 7, to learn the rhythm.'],['Tempo',mmss(t+5)+'–'+mmss(t+20),`Comfortably hard. COROS has your threshold at ${mmss(t)}.`]].map(x=>`<div class="day"><h3>${x[0]}</h3><div class="big">${x[1]}</div><p>${x[2]}</p></div>`).join('');
-
- $('runRows').innerHTML=runs.slice(0,15).map(r=>`<tr><td>${esc(fmt(day(r.date)))}</td><td>${r.km.toFixed(1)}</td><td>${mmss(r.sec/r.km)}</td><td>${r.hr||'–'}</td></tr>`).join('');
- bars(cur);
+ const A=110,B=190,e=easyHr(),h=fit.thrHr;
+ $('hr').innerHTML=[['easy','Easy',A,e],['mid','Moderate',e,h],['hard','Hard',h,B]].map(([c,n,a,b])=>`<i class="${c}" style="width:${100*(b-a)/(B-A)}%">${n}</i>`).join('');
+ $('hrs').innerHTML=[e,h].map(v=>`<span style="left:${100*(v-A)/(B-A)}%">${v}</span>`).join('');
+ $('paceCards').innerHTML=[['easy','Easy, long',`${mmss(t+105)}–${mmss(t+140)}`,'Full sentences'],['mid','Marathon',mmss(goal*60/42.195),'Short phrases'],['hard','Tempo',`${mmss(t+5)}–${mmss(t+20)}`,'A few words']].map(([c,n,p,f])=>`<tr><td><span class="chip ${c}">${n}</span></td><td><b>${p}</b></td><td>${f}</td></tr>`).join('');
+ $('splits').innerHTML='<tr>'+[10,21.0975,30,42.195].map(k=>`<td><b>${hm(goal*60*k/42.195)}</b></td>`).join('')+'</tr>';
+ const far=Math.max(...runs.map(r=>r.km)),zone=v=>v<e?'easy':v>=h?'hard':'mid';
+ $('runRows').innerHTML=runs.slice(0,all?999:12).map(r=>`<tr><td><span class="wd">${fmt(day(r.date),{weekday:'short'})} </span>${fmt(day(r.date),{day:'numeric',month:'short'})}</td><td class="d">${r.km.toFixed(1)} km<span style="display:block;margin-left:auto;width:${100*r.km/far}%">${r.zones?stack(r.zones):''}</span></td><td>${mmss(r.sec/r.km)}</td><td>${r.hr?`<span class="chip ${zone(r.hr)}">${r.hr}</span>`:'–'}</td></tr>`).join('');
+ $('more').textContent=all?'Show fewer':`Show all ${runs.length} runs`;$('more').hidden=runs.length<=12;
+ charts(cur);
 }
 render();
 $('goal').onchange=e=>{goal=+e.target.value;try{localStorage.setItem('goal',goal)}catch{}render()};
 
 // tabs: click, swipe, arrow keys, 1 to 6, or a link such as #plan
-const TABS=['week','log','plan','paces','runs','notes'];let tab=0;
+const TABS=['week','progress','plan','paces','runs','notes'];let tab=0;
 const show=(n,focus)=>{tab=(n+TABS.length)%TABS.length;TABS.forEach((k,i)=>{const b=$('t-'+k),on=i===tab;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$('p-'+k).hidden=!on});if(focus)$('t-'+TABS[tab]).focus();scrollTo(0,0)};
 const go=(n,focus)=>{show(n,focus);history.replaceState(null,'','#'+TABS[tab])};
 const fromLink=()=>show(Math.max(0,TABS.indexOf(location.hash.slice(1))));
