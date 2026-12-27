@@ -22,7 +22,6 @@ h1{font-size:clamp(30px,5vw,46px);line-height:1.08;font-weight:700;text-wrap:bal
 .facts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}.facts li{background:color-mix(in srgb,var(--card) 62%,var(--wash));border-radius:8px;padding:6px 12px;font-weight:500}
 .count{text-align:right;line-height:1.1}.count b{display:block;font-size:clamp(44px,8vw,80px);line-height:.95;font-weight:700;color:var(--deep)}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 24px}
-.track{position:relative;height:10px;border-radius:5px;background:var(--line);margin:10px 0}.track i{position:absolute;inset-block:0;border-radius:5px}
 .days{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:16px 0}
 .days li{border-radius:10px;padding:12px;background:color-mix(in srgb,var(--bg) 75%,var(--card));min-height:136px}.days .run{background:color-mix(in srgb,var(--wash) 62%,var(--card))}.days .nxt{background:var(--deep);color:var(--bg)}.days .done{background:color-mix(in srgb,var(--easy) 30%,var(--card))}
 .days b{display:block;font-size:24px;line-height:1.3;font-weight:700}.days span{display:block}.days small{font-size:14px;line-height:1.35;display:block}.days .rest{color:var(--soft)}
@@ -35,7 +34,7 @@ h1{font-size:clamp(30px,5vw,46px);line-height:1.08;font-weight:700;text-wrap:bal
 #logRows .col{max-width:80px}
 button.col{cursor:pointer;border-radius:6px 6px 0 0}button.col:hover{background:color-mix(in srgb,var(--wash) 35%,var(--card))}.col[aria-pressed=true]{background:color-mix(in srgb,var(--wash) 62%,var(--card))}
 .col u,.col b{flex:none}.col u{display:block;width:100%;background:var(--c);text-decoration:none}.col u:first-of-type{border-radius:4px 4px 0 0}.col b{font-size:14px;font-weight:600;text-align:center;line-height:1.5}
-.col em{position:absolute;top:calc(100% + 6px);inset-inline:-8px;text-align:center;font:13px/1.25 Figtree,sans-serif;color:var(--soft);white-space:pre}.col[aria-pressed=true] em{color:var(--ink);font-weight:700}
+.col em{position:absolute;top:calc(100% + 6px);inset-inline:-8px;text-align:center;font:13px/1.25 Figtree,sans-serif;color:var(--soft);white-space:pre}
 .col s{position:absolute;bottom:0;left:30%;width:40%;background:var(--ink);border-radius:2px 2px 0 0}
 .eff{display:grid;grid-template-columns:74px minmax(0,1fr) 62px;gap:7px 12px;align-items:center;margin-top:10px}.eff>:nth-child(3n){text-align:right}
 .stack{display:flex;gap:2px;height:18px}.stack i{background:var(--c);border-radius:3px;font:600 14px/30px Figtree,sans-serif;text-align:center;overflow:hidden;white-space:nowrap}.big .stack{height:30px}
@@ -54,13 +53,13 @@ footer{color:var(--soft);font-size:14px}footer div{max-width:1080px;margin:auto;
 .map span{position:absolute;transform:translate(-50%,-50%);min-width:24px;padding:0 5px;border-radius:12px;background:var(--deep);color:var(--bg);font:600 13px/22px Figtree,sans-serif;text-align:center}.map .st,.map .fi{background:var(--race)}.map .st{transform:translate(0,-60%)}.map .fi{transform:translate(-100%,-60%)}
 .map small{position:absolute;transform:translate(-50%,-50%);font-size:14px;color:var(--soft);white-space:nowrap}
 .along :is(td,th){vertical-align:top}.along :is(td,th):first-child{width:48px;color:var(--soft)}.along :is(td,th):nth-child(2){text-align:left;white-space:normal}.along td .soft{display:block}
-a{color:var(--deep)}@media(max-width:760px){.map small{display:none}.map{margin-inline:-6px}.map span{font-size:12px;line-height:18px;min-width:20px;padding:0 4px}.map .up{transform:translate(-50%,-115%)}.map .dn{transform:translate(-50%,15%)}.map .st{transform:translate(0,-85%)}.river{stroke-width:8}.way{stroke-width:3}}
+a{color:var(--deep)}#wknote:empty{display:none}@media(max-width:760px){.map small{display:none}.map{margin-inline:-6px}.map span{font-size:12px;line-height:18px;min-width:20px;padding:0 4px}.map .up{transform:translate(-50%,-115%)}.map .dn{transform:translate(-50%,15%)}.map .st{transform:translate(0,-85%)}.river{stroke-width:8}.way{stroke-width:3}}
 </style></head><body>
 <nav><div role="tablist" aria-label="Sections"><button role="tab" id="t-week" aria-controls="p-week" aria-selected="true" tabindex="0">Week</button><button role="tab" id="t-progress" aria-controls="p-progress" aria-selected="false" tabindex="-1">Progress</button><button role="tab" id="t-plan" aria-controls="p-plan" aria-selected="false" tabindex="-1">Plan</button><button role="tab" id="t-paces" aria-controls="p-paces" aria-selected="false" tabindex="-1">Paces</button><button role="tab" id="t-route" aria-controls="p-route" aria-selected="false" tabindex="-1">Route</button></div></nav>
 <main>
 <section role="tabpanel" id="p-week" aria-labelledby="t-week" tabindex="0">
 <div class="hero"><div><p id="when"></p><h1 id="title">Paris marathon coach</h1><p id="nextp"></p><ul class="facts" id="facts"></ul></div><p class="count" id="count"></p></div>
-<div class="card"><div class="head"><h2 id="wkh">This week</h2><p id="wkp" class="soft"></p></div><div class="track" id="wkbar"></div><ol class="days" id="days"></ol><p id="why"></p><p id="wknote" class="soft" style="margin-top:8px"></p></div>
+<div class="card"><div class="head"><h2 id="wkh">This week</h2><p id="wkp" class="soft"></p></div><ol class="days" id="days"></ol><p id="why"></p><p id="wknote" class="soft" style="margin-top:8px"></p></div>
 <div class="card" id="push"><h2>Focus on</h2><ol class="focus" id="focus"></ol></div>
 </section>
 <section role="tabpanel" id="p-progress" aria-labelledby="t-progress" tabindex="0" hidden>
@@ -189,7 +188,7 @@ function charts(cur){
   return`<button class="col" data-w="${i}" aria-pressed="${i===sel}" aria-label="Week ${i+1}, ${race?'race week':p.cross?'planned ski week':Math.round(t)+' km'}">${p.cross?`<u class="kx" style="height:${h(12)}%"></u>`:`<b>${race?'Race':t}</b><u class="k2" style="height:${h(t-l)}%"></u><u style="--c:var(--${race?'race':'blue'});border-radius:0;height:${h(l)}%"></u>`}${ran?`<s style="height:${h(ran)}%"></s>`:''}${tick(mon(i),i&&mon(i-1))}</button>`}).join('');
  $('plankey').innerHTML='<span class="k1">Long run</span><span class="k2">Other runs</span><span class="kx">Planned ski weeks</span>'+(any?'<span class="k3">What you ran</span>':'');
  const w=week(sel),p=P[sel];
- $('detail').innerHTML=`<h3>Week ${sel+1}, from ${fmt(mon(sel),{day:'numeric',month:'long'})}${sel===cur&&now>=0?' (this week)':''}</h3>${p.cross?`<p>${esc(p.cross)}</p>`:`<p class="soft">About ${total(w)} of running. Allow extra for warming up and stops.</p><ol>${w.map(x=>`<li><span>${fmt(x.d,{weekday:'short',day:'numeric',month:'short'})}</span><b>${x.km} km</b><span>${x.kind}, ${say(mins(x))}</span><span class="soft">${esc(x.note)}</span></li>`).join('')}</ol>`}${p.tip?`<p class="soft">${esc(p.tip)}</p>`:''}`;
+ $('detail').innerHTML=`<h3>Week ${sel+1}, from ${fmt(mon(sel),{day:'numeric',month:'long'})}</h3>${p.cross?`<p>${esc(p.cross)}</p>`:`<p class="soft">About ${total(w)} of running. Allow extra for warming up and stops.</p><ol>${w.map(x=>`<li><span>${fmt(x.d,{weekday:'short',day:'numeric',month:'short'})}</span><b>${x.km} km</b><span>${x.kind}, ${say(mins(x))}</span><span class="soft">${esc(x.note)}</span></li>`).join('')}</ol>`}${p.tip?`<p class="soft">${esc(p.tip)}</p>`:''}`;
  $('weeks').innerHTML=P.map((p,i)=>`<tr${i===cur&&now>=0?' class="now"':''}><td>${i+1}</td><td>${fmt(mon(i),{day:'numeric',month:'short'})}</td><td>${i===13?'Marathon':p.cross?'Ski week':longOf(i)+' km'}</td><td>${i===13?'Race':p.cross?'–':planned(i)+' km'}</td></tr>`).join('');
 }
 $('planRows').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;picked=+b.dataset.w;charts(S.cur);$('planRows').querySelector(`[data-w="${picked}"]`).focus()};
@@ -202,16 +201,15 @@ function render(){
  $('nextp').textContent=nx&&left>=0?nx.note:'';
  $('count').innerHTML=left>0?`<b>${left}</b>days to Paris`:'';
  const slow=nx&&(nx.kind==='Easy'||nx.kind==='Long')&&left>0,top2=nx?.kind==='Long'?easyHr()+5:easyHr();
- $('facts').innerHTML=slow?[`Under ${top2} bpm`,`${mmss(fit.thr+105)} to ${mmss(fit.thr+140)} per km`].concat(`About ${say(mins(nx))}`).map(x=>`<li>${x}</li>`).join(''):nx&&left>0?`<li>About ${say(mins(nx))}</li>`:'';
+ $('facts').innerHTML=slow?[...(/bpm/.test(nx.note)?[]:[`Under ${top2} bpm`]),`${mmss(fit.thr+105)} to ${mmss(fit.thr+140)} per km`].concat(`About ${say(mins(nx))}`).map(x=>`<li>${x}</li>`).join(''):nx&&left>0?`<li>About ${say(mins(nx))}</li>`:'';
  const last7=sum(runs.filter(r=>{const g=gap(today,day(r.date));return g>=0&&g<7}).map(r=>r.km));
  $('why').textContent=left<0?'Take at least a week off running, then restart with short easy runs.':why.join(' ')||(raw<0?`You ran ${wkm(add(START,-7)).toFixed(0)} km this week${wkm(add(START,-14))?'':other.some(o=>{const d=day(o.date);return o.kind==='Ski'&&d>=add(START,-14)&&d<add(START,-7)})?' after a week of skiing':' after none the week before'}. Week 1 is deliberately lighter so your legs catch up.`:cur>0&&P[cur-1].cross?'Last week was a ski week, so this week starts gently and builds to the long run.':`You've run ${last7.toFixed(0)} km in the last 7 days. The plan stands as written.`);
  $('wkh').textContent=raw<0?'Week 1 starts on Monday':`Week ${cur+1} of 14`;
  const mon=add(START,cur*7),did=wkm(mon),goalKm=sum(s.map(x=>x.km));
  $('wkp').textContent=P[cur].cross?'Planned ski week':raw<0?`${goalKm} km planned, about ${total(s)}`:`${did.toFixed(0)} of ${goalKm} km done${s.some(x=>!x.done&&x.d>=today)?`, about ${total(s.filter(x=>!x.done&&x.d>=today))} to go`:''}`;
- $('wkbar').innerHTML=P[cur].cross?'':`<i style="width:${Math.min(100,100*did/goalKm)}%;background:var(--blue)"></i>`;
  $('days').innerHTML=[...Array(7).keys()].map(k=>{const d=add(mon,k),x=s.find(x=>+x.d===+d),t=fmt(d,{weekday:'short',day:'numeric'})+(+d===+today?', today':'');
   if(P[cur].cross)return`<li class="run"><span>${t}</span><small>Skiing</small></li>`;
-  return x?`<li class="${x.done?'done':x===nx?'nxt':'run'}"><span>${t}</span><b>${x.km} km</b><small>${x.kind}${x.done?`<br>Done: ${x.done.km.toFixed(1)} km`:`<br>About ${say(mins(x))}`}${x.done?'':x===nx?'<br>Next':x.d<today&&x.d<asOf?'<br>Missed':''}</small></li>`:`<li class="rest"><span>${t}</span><small>Rest</small></li>`}).join('');
+  return x?`<li class="${x.done?'done':x===nx?'nxt':'run'}"><span>${t}</span><b>${x.km} km</b><small>${x.kind}${x.done?`<br>Ran ${x.done.km.toFixed(1)} km`:`<br>${say(mins(x))}`}${!x.done&&x.d<today&&x.d<asOf?'<br>Missed':''}</small></li>`:`<li class="rest"><span>${t}</span><small>Rest</small></li>`}).join('');
  $('wknote').textContent=P[cur].tip||'';
  const end=Math.floor(gap(asOf,START)/7)+(asOf.getDay()===0?1:0),oldest=runs[runs.length-1],lng=runs.reduce((a,b)=>b.km>a.km?b:a,runs[0]);
  const kept=i=>between(add(START,i*7),add(START,i*7+7)).length>=(i>=0&&i<14?Math.min(3,P[i].runs.length):3);
