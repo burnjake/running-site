@@ -90,15 +90,14 @@ let runs=[['2026-12-26',12.68,5149,158],['2026-12-24',6.29,2377,163],['2026-12-2
 let asOf=day('2026-12-27');
 let load={date:'2026-12-27',ratio:1.48,short:70,long:47},fit={vo2:'49',thr:329,thrHr:169,mar:'4:34:36'},other=[];
 // Each week: runs as [days after Monday, km, kind, note]. `cross` marks a ski week, `tip` replaces the note under the week.
-const LEGS='Twice this week, after an easy run, add 10 minutes of squats, slow step-downs and calf raises. They prepare your legs for long descents.';
 const P=[
- {runs:[[1,5,'Easy'],[3,6,'Easy'],[5,10,'Long']],tip:LEGS},
- {runs:[[1,6,'Easy'],[3,6,'Easy'],[5,13,'Long']],tip:LEGS},
+ {runs:[[1,5,'Easy'],[3,6,'Easy'],[5,10,'Long']]},
+ {runs:[[1,6,'Easy'],[3,6,'Easy'],[5,13,'Long']]},
  {runs:[[1,6,'Easy'],[3,16,'Long']],tip:'Two runs this week. The long run moves to Thursday to leave a day of rest before skiing.'},
  {runs:[],cross:'Skiing replaces running this week, and it counts as training. Keep a rest day afterwards.'},
  {runs:[[1,6,'Easy','Walk or skip this one if your legs are still heavy'],[3,7,'Easy'],[5,18,'Long']]},
- {runs:[[1,7,'Easy'],[3,8,'Tempo','3 × 8 min at tempo'],[5,21,'Long']],tip:LEGS},
- {runs:[[1,6,'Easy'],[3,8,'Tempo','3 × 10 min at tempo'],[5,24,'Long','last 4 km at marathon pace']],tip:LEGS},
+ {runs:[[1,7,'Easy'],[3,8,'Tempo','3 × 8 min at tempo'],[5,21,'Long']]},
+ {runs:[[1,6,'Easy'],[3,8,'Tempo','3 × 10 min at tempo'],[5,24,'Long','last 4 km at marathon pace']]},
  {runs:[[1,6,'Easy'],[3,13,'Long']],tip:'Two runs and a shorter long run, so you start the ski week fresh.'},
  {runs:[],cross:'Long, steady days of skiing keep your endurance up, so do not try to add runs.'},
  {runs:[[1,6,'Easy','Walk or skip this one if your legs are still heavy'],[3,6,'Easy'],[5,28,'Long','practise your race-day food and drink. Turn back early if anything hurts']]},
