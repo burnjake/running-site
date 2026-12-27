@@ -22,13 +22,11 @@ h1{font-size:clamp(30px,5vw,46px);line-height:1.08;font-weight:700;text-wrap:bal
 .facts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}.facts li{background:color-mix(in srgb,var(--card) 62%,var(--wash));border-radius:8px;padding:6px 12px;font-weight:500}
 .count{text-align:right;line-height:1.1}.count b{display:block;font-size:clamp(44px,8vw,80px);line-height:.95;font-weight:700;color:var(--deep)}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 24px}
-.track{position:relative;height:10px;border-radius:5px;background:var(--line);margin:10px 0}.track i{position:absolute;inset-block:0;border-radius:5px}.track .pin{width:4px;inset-block:-5px;margin-left:-2px;background:var(--ink);border-radius:2px}
+.track{position:relative;height:10px;border-radius:5px;background:var(--line);margin:10px 0}.track i{position:absolute;inset-block:0;border-radius:5px}
 .days{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:16px 0}
 .days li{border-radius:10px;padding:12px;background:color-mix(in srgb,var(--bg) 75%,var(--card));min-height:136px}.days .run{background:color-mix(in srgb,var(--wash) 62%,var(--card))}.days .nxt{background:var(--deep);color:var(--bg)}.days .done{background:color-mix(in srgb,var(--easy) 30%,var(--card))}
 .days b{display:block;font-size:24px;line-height:1.3;font-weight:700}.days span{display:block}.days small{font-size:14px;line-height:1.35;display:block}.days .rest{color:var(--soft)}
-.gauges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,24px)}
-.gauges .v{font-size:32px;font-weight:700;line-height:1.15}.gauges .v small{display:block;font-size:16px;line-height:1.5;font-weight:500;color:var(--soft)}
-.scale{display:flex;justify-content:space-between;color:var(--soft);font-size:14px;margin-bottom:10px}
+.focus{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px 40px;margin-top:10px}.focus h3{font-size:18px}
 .key{display:flex;flex-wrap:wrap;gap:4px 20px;margin:12px 0;max-width:none;color:var(--soft);font-size:15px}.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px;background:var(--c)}
 .easy{--c:var(--easy)}.mid{--c:var(--mid)}.hard{--c:var(--hard)}.k1{--c:var(--blue)}.k2{--c:var(--pale)}.k3{--c:var(--ink)}.kx{--c:repeating-linear-gradient(45deg,var(--soft) 0 1px,var(--line) 1px 5px)}
 .chart{position:relative;display:flex;gap:clamp(3px,.8vw,10px);height:250px;margin:26px 0 46px;padding-left:30px}
@@ -48,7 +46,7 @@ select,.more{font:inherit;font-weight:600;min-height:44px;padding:0 14px;border:
 .hr{display:flex;height:44px;border-radius:8px;overflow:hidden;margin:16px 0 6px}.hr i{background:var(--c);font:600 15px/44px Figtree,sans-serif;text-align:center}
 .hrs{position:relative;height:24px;color:var(--soft);font-size:14px}.hrs span{position:absolute;transform:translateX(-50%)}
 #p-notes p+p{margin-top:14px}a{color:var(--deep)}footer{color:var(--soft);font-size:14px}footer div{max-width:1080px;margin:auto;padding:0 clamp(16px,3vw,32px) 28px}
-@media(max-width:760px){nav div{justify-content:space-between}nav button{padding:0 5px;font-size:15px}.gauges{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr)}.count{text-align:left;display:flex;align-items:baseline;gap:10px}.count b{font-size:44px}
+@media(max-width:760px){nav div{justify-content:space-between}nav button{padding:0 5px;font-size:15px}.hero{grid-template-columns:minmax(0,1fr)}.count{text-align:left;display:flex;align-items:baseline;gap:10px}.count b{font-size:44px}
 .days{grid-template-columns:minmax(0,1fr);gap:6px}.days li{min-height:0;display:grid;grid-template-columns:84px 74px minmax(0,1fr);align-items:center;gap:0 8px;padding:10px 14px}.days b{font-size:20px}.days .rest{padding-block:5px;background:none}.days small{grid-column:3}
 .chart{height:210px;padding-left:22px}.col b{font-size:12px}.col em{font-size:12px}.detail li{grid-template-columns:88px 58px minmax(0,1fr)}td,th{padding-left:8px}.wd{display:none}.detail .soft{grid-column:1/-1}.eff.big{grid-template-columns:92px minmax(0,1fr)}}
 </style></head><body>
@@ -57,8 +55,7 @@ select,.more{font:inherit;font-weight:600;min-height:44px;padding:0 14px;border:
 <section role="tabpanel" id="p-week" aria-labelledby="t-week" tabindex="0">
 <div class="hero"><div><p id="when"></p><h1 id="title">Paris marathon coach</h1><p id="nextp"></p><ul class="facts" id="facts"></ul></div><p class="count" id="count"></p></div>
 <div class="card"><div class="head"><h2 id="wkh">This week</h2><p id="wkp" class="soft"></p></div><div class="track" id="wkbar"></div><ol class="days" id="days"></ol><p id="why"></p><p id="wknote" class="soft" style="margin-top:8px"></p></div>
-<div class="card" id="push"></div>
-<div class="gauges" id="gauges"></div>
+<div class="card" id="push"><h2>Focus on</h2><ol class="focus" id="focus"></ol></div>
 </section>
 <section role="tabpanel" id="p-progress" aria-labelledby="t-progress" tabindex="0" hidden>
 <div class="card"><h2 id="h-steady"></h2><p id="p-steady" class="soft"></p><div class="chart" id="logRows" role="img"></div><p class="key" style="margin:0"><span class="k1">3 or more runs</span><span class="k2">1 or 2 runs</span></p></div>
@@ -80,6 +77,7 @@ select,.more{font:inherit;font-weight:600;min-height:44px;padding:0 14px;border:
 <section role="tabpanel" id="p-notes" aria-labelledby="t-notes" tabindex="0" hidden>
 <div class="card"><h2>Before you trust it</h2>
 <p>This is general training guidance, not medical advice. Skip a run if pain changes how you run, and see a professional if it lasts more than a few days. Get chest pain, fainting or unusual breathlessness checked urgently.</p>
+<p>Move runs around to fit your week, but keep a day off between them. If you miss one, let it go and do not squeeze it in later.</p>
 <p>On runs longer than about 90 minutes, practise the food and drink you plan to use on race day.</p>
 <p>Easy means under 89% of your threshold heart rate, and hard means at or above it. COROS estimates the threshold, so treat the limits as a guide.</p>
 <p>The advice on how hard to go compares your last week of training, measured by COROS, with what you normally do. That comparison and the 80% guide for easy running are common rules of thumb, not personal advice.</p>
@@ -155,16 +153,19 @@ const tick=(d,prev)=>`<em>${d.getDate()}\n${(prev?prev.getMonth()!==d.getMonth()
 const stack=z=>{const a=sum(z)||1;return`<span class="stack">${['easy','mid','hard'].map((c,i)=>z[i]?`<i class="${c}" style="width:${100*z[i]/a}%"></i>`:'').join('')}</span>`};
 const hm=s=>`${Math.floor(Math.round(s/60)/60)}:${String(Math.round(s/60)%60).padStart(2,'0')}`;
 const span=(a,b)=>b<5400?`${Math.round(a/60)} to ${Math.round(b/60)} min`:`${hm(a)} to ${hm(b)} hours`;
-// How hard to go now. The number itself (last week's training against usual) stays off the page.
-function advice(r,cur,left){
- if(left<=0||!r||gap(today,day(load.date))>4)return null;
- const pc=Math.round(Math.abs(r-1)*10)*10,more=`You did about ${pc}% more than usual over the last week`;
- if(P[cur].cross)return['Count this week as training','Your legs are working even without running. Rest when you feel tired.'];
- if(r>1.5)return['Ease off for a few days',`${more}, which is a big jump. Rest today if you can, and keep your next run short and easy.`];
- if(r>1.3)return['Hold steady for a few days',`${more}, so your body is still catching up. Do the planned runs, keep them easy and add nothing extra. If your legs feel heavy, take another rest day.`];
- if(cur>=11)return['Save your legs for Paris','Doing less now is the plan. Do the runs as written, and do not add any to make up for lost time.'];
- if(r<.8)return['You have room to do more',`You did about ${pc}% less than usual over the last week. Follow the plan from here, but do not try to catch up on missed runs.`];
- return['Carry on with the plan','Your last week was close to what your body is used to. Do the planned runs as written.'];
+// At most two things to focus on, most important first. Plain words only: the figures stay on the Progress tab.
+function advice(r,cur,left,easyPc,streak){
+ if(left<=0||gap(today,asOf)>4)return[];
+ if(P[cur].cross)return[['Count this week as training','Your legs are working even without running. Rest when you feel tired.']];
+ const a=[];
+ if(r>1.5)a.push(['Ease off for a few days','The last week was a big jump from what you normally do. Rest today if you can, and keep the next run short.']);
+ else if(r>1.3)a.push(['Add nothing extra this week','You did a lot more than usual over the last week and your body is still catching up. If your legs feel heavy, take another rest day.']);
+ if(cur>=11){a.push(['Save your legs for Paris','Doing less now is the plan. Do not add runs to make up for lost time.']);return a.slice(0,2)}
+ if(easyPc<65)a.push(['Slow your easy runs down',`Most of your recent running was too hard. Stay under ${easyHr()} bpm, and walk whenever it creeps above that.`]);
+ if(r<.8)a.push(['Pick the plan back up','You have done less than usual lately. Start from the next run, and do not try to catch up on missed ones.']);
+ if(streak<4)a.push(['Get all your runs in','A regular habit matters more than pace. If a day does not work, move the run, but keep a day off between them.']);
+ else if(cur>=4&&!a.length)a.push(['Protect the long run','If you are short of time this week, drop an easy run, not the long one.']);
+ return a.length?a.slice(0,2):[['Carry on as you are','Your training is on track. Do the planned runs as written.']];
 }
 let picked=null,all=false;
 function charts(cur){
@@ -201,11 +202,11 @@ function render(){
  $('days').innerHTML=[...Array(7).keys()].map(k=>{const d=add(mon,k),x=s.find(x=>+x.d===+d),t=fmt(d,{weekday:'short',day:'numeric'})+(+d===+today?', today':'');
   if(P[cur].cross)return`<li class="run"><span>${t}</span><small>Cross-training</small></li>`;
   return x?`<li class="${x.done?'done':x===nx?'nxt':'run'}"><span>${t}</span><b>${x.km} km</b><small>${x.kind}${x.done?`<br>Done: ${x.done.km.toFixed(1)} km`:x===nx?'<br>Next':x.d<today&&x.d<asOf?'<br>Missed':''}</small></li>`:`<li class="rest"><span>${t}</span><small>Rest</small></li>`}).join('');
- $('wknote').textContent=(P[cur].tip?P[cur].tip+' ':'')+(P[cur].cross?'':'Move runs around to fit your week, but keep a day off between them. If you miss one, let it go and do not squeeze it in later.');
+ $('wknote').textContent=P[cur].tip||'';
  const end=Math.floor(gap(asOf,START)/7)+(asOf.getDay()===0?1:0),oldest=runs[runs.length-1],lng=runs.reduce((a,b)=>b.km>a.km?b:a,runs[0]);
  const kept=i=>between(add(START,i*7),add(START,i*7+7)).length>=(i>=0&&i<14?Math.min(3,P[i].runs.length):3);
- const nW=Math.min(40,Math.max(1,end-Math.floor(gap(day(oldest.date),START)/7)));let none=0,full=0,streak=0,best=0,top=0;
- for(let i=end-nW;i<end;i++){const m=add(START,i*7),n=between(m,add(m,7)).length;if(!n&&!(i>=0&&P[i]?.cross))none++;if(n>=3)full++;if(kept(i)){streak++;best=Math.max(best,streak)}else streak=0;top=Math.max(top,wkm(m))}
+ const nW=Math.min(40,Math.max(1,end-Math.floor(gap(day(oldest.date),START)/7)));let streak=0,best=0;
+ for(let i=end-nW;i<end;i++){if(kept(i)){streak++;best=Math.max(best,streak)}else streak=0}
  let now3=0;for(let i=end-1;i>end-nW&&kept(i);i--)now3++;
  const z=runs.filter(r=>r.zones&&gap(asOf,day(r.date))<=42),zt=[0,1,2].map(k=>sum(z.map(r=>r.zones[k]))),za=sum(zt)||1,easyPc=Math.round(100*zt[0]/za),hardPc=Math.round(100*zt[2]/za);
  const r=load.ratio;
@@ -215,13 +216,7 @@ function render(){
  const mid=100-easyPc-hardPc,lab=v=>v>=14?`${v}%`:'';
  $('mix').innerHTML=z.length?`<span>Last 6 weeks</span><span class="stack">${[['easy',easyPc],['mid',mid],['hard',hardPc]].map(([c,v])=>`<i class="${c}" style="width:${v}%">${lab(v)}</i>`).join('')}</span><span>Aim for</span><span class="stack"><i class="easy" style="width:80%">about 80% easy</i><i class="mid" style="width:20%"></i></span>`:'';
  $('efforts').innerHTML=runs.filter(r=>r.zones).slice(0,10).map(r=>`<span>${fmt(day(r.date),{day:'numeric',month:'short'})}</span>${stack(r.zones)}<span>${r.km.toFixed(1)} km</span>`).join('');
- const recent=Math.max(0,...runs.filter(r=>gap(today,day(r.date))<=42).map(r=>r.km)),peakL=27,pc=(v,a,b)=>Math.max(0,Math.min(100,100*(v-a)/(b-a)));
- const G=(h,v,track,lo,hi,p)=>`<div class="card"><h3>${h}</h3><p class="v">${v}</p><div class="track">${track}</div><div class="scale"><span>${lo}</span><span>${hi}</span></div><p class="soft">${p}</p></div>`;
- const band=(a,b)=>`<i style="left:${a}%;width:${b-a}%;background:var(--easy)"></i>`,pin=x=>`<i class="pin" style="left:${x}%"></i>`,fill=x=>`<i style="width:${x}%;background:var(--blue)"></i>`;
- const p=advice(r,S.cur,left);$('push').hidden=!p;$('push').innerHTML=p?`<h2>${p[0]}</h2><p>${p[1]}</p>`:'';
- $('gauges').innerHTML=G('Easy running',z.length?`${easyPc}% <small>${easyPc<65?'too little':'on track'}, last 6 weeks</small>`:'–',band(75,100)+pin(easyPc),'None','All of it',`Aim for about 80%, under ${easyHr()} bpm.`)
- +G('Longest recent run',`${recent.toFixed(1)} km <small>in the last 6 weeks</small>`,fill(100*Math.min(1,recent/peakL)),'0 km',`${peakL} km, longest in the plan`,`Your longest on record is ${lng.km.toFixed(1)} km, on ${fmt(day(lng.date),{day:'numeric',month:'long'})}.`)
- +G('Steady weeks in a row',`${now3} <small>best so far: ${best}</small>`,fill(100*Math.min(1,now3/14)),'0','14 weeks','A steady week has three runs, or follows the plan.');
+ const focus=advice(r,S.cur,left,z.length?easyPc:100,now3);$('push').hidden=!focus.length;$('focus').innerHTML=focus.map(([h,t])=>`<li><h3>${h}</h3><p>${t}</p></li>`).join('');
  const t=fit.thr;$('pred').textContent=fit.mar;$('far').textContent=lng.km.toFixed(1);
  const A=110,B=190,e=easyHr(),h=fit.thrHr;
  $('hr').innerHTML=[['easy','Easy',A,e],['mid','Moderate',e,h],['hard','Hard',h,B]].map(([c,n,a,b])=>`<i class="${c}" style="width:${100*(b-a)/(B-A)}%">${n}</i>`).join('');
