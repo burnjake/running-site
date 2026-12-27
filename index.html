@@ -89,18 +89,18 @@ const START=day('2026-12-28'),RACE=day('2027-04-04'),now=new Date(),today=add(no
 let runs=[['2026-12-26',12.68,5149,158],['2026-12-24',6.29,2377,163],['2026-12-21',10.42,3859,161],['2026-12-12',10.64,3827,167],['2026-11-28',10.69,3764,162],['2026-11-05',5.85,2139,166],['2026-10-21',5.08,1788,163],['2026-09-26',14.11,5093,167],['2026-09-23',5.30,1889,165],['2026-09-21',10.27,3647,160]].map(r=>({date:r[0],km:r[1],sec:r[2],hr:r[3]}));
 let asOf=day('2026-12-27');
 let load={date:'2026-12-27',ratio:1.48,short:70,long:47},fit={vo2:'49',thr:329,thrHr:169,mar:'4:34:36'},other=[];
-// Each week: runs as [days after Monday, km, kind, note]. `cross` marks a week of other training, `tip` replaces the note under the week.
+// Each week: runs as [days after Monday, km, kind, note]. `cross` marks a ski week, `tip` replaces the note under the week.
 const LEGS='Twice this week, after an easy run, add 10 minutes of squats, slow step-downs and calf raises. They prepare your legs for long descents.';
 const P=[
  {runs:[[1,5,'Easy'],[3,6,'Easy'],[5,10,'Long']],tip:LEGS},
  {runs:[[1,6,'Easy'],[3,6,'Easy'],[5,13,'Long']],tip:LEGS},
- {runs:[[1,6,'Easy'],[3,16,'Long']],tip:'Two runs this week. The long run moves to Thursday to leave a day of rest before the cross-training.'},
- {runs:[],cross:'Other training replaces running this week, and it counts. Keep a rest day afterwards.'},
+ {runs:[[1,6,'Easy'],[3,16,'Long']],tip:'Two runs this week. The long run moves to Thursday to leave a day of rest before skiing.'},
+ {runs:[],cross:'Skiing replaces running this week, and it counts as training. Keep a rest day afterwards.'},
  {runs:[[1,6,'Easy','Walk or skip this one if your legs are still heavy'],[3,7,'Easy'],[5,18,'Long']]},
  {runs:[[1,7,'Easy'],[3,8,'Tempo','3 × 8 min at tempo'],[5,21,'Long']],tip:LEGS},
  {runs:[[1,6,'Easy'],[3,8,'Tempo','3 × 10 min at tempo'],[5,24,'Long','last 4 km at marathon pace']],tip:LEGS},
- {runs:[[1,6,'Easy'],[3,13,'Long']],tip:'Two runs and a shorter long run, so you start the cross-training fresh.'},
- {runs:[],cross:'Long, steady days of other training. They keep your endurance up, so do not try to add runs.'},
+ {runs:[[1,6,'Easy'],[3,13,'Long']],tip:'Two runs and a shorter long run, so you start the ski week fresh.'},
+ {runs:[],cross:'Long, steady days of skiing keep your endurance up, so do not try to add runs.'},
  {runs:[[1,6,'Easy','Walk or skip this one if your legs are still heavy'],[3,6,'Easy'],[5,28,'Long','practise your race-day food and drink. Turn back early if anything hurts']]},
  {runs:[[1,6,'Easy'],[3,8,'Marathon pace','4 km at marathon pace'],[5,32,'Long','stop at 3 h 45, however far you have got']],tip:'The longest run of the plan. If the 28 km left you sore or worn out, repeat 24 km instead.'},
  {runs:[[1,7,'Easy'],[3,9,'Marathon pace','5 km at marathon pace'],[5,19,'Long']]},
@@ -133,7 +133,7 @@ function state(){
  adjust(s,cur);
  let nx=s.find(x=>!x.done&&x.d>=today);
  for(let j=cur+1;!nx&&j<14;j++){const n=week(j);if(j===cur+1)adjust(n,j);nx=n.find(x=>x.d>=today)}
- if(raw>=0&&P[cur].cross)why=['This is a cross-training week, so there is no running to fit in.'];
+ if(raw>=0&&P[cur].cross)why=['This is a planned ski week, so there is no running to fit in.'];
  return{raw,cur,s,nx,why};
 }
 const axis=(max,step)=>{let o='';for(let v=0;v<=max;v+=step)o+=`<i style="bottom:${100*v/max}%" data-v="${v}"></i>`;return o};
@@ -174,11 +174,11 @@ function charts(cur){
  $('logRows').setAttribute('aria-label','Kilometres per week: '+past.map(w=>`${fmt(mon(w.i),{day:'numeric',month:'short'})} ${w.km.toFixed(0)}`).join(', '));
  const sel=picked??cur;let any=false;
  $('planRows').innerHTML=axis(50,10)+P.map((p,i)=>{const race=i===13,l=race?42.2:longOf(i),t=planned(i),ran=wkm(mon(i));any||=ran>0;const h=v=>100*v/50;
-  return`<button class="col" data-w="${i}" aria-pressed="${i===sel}" aria-label="Week ${i+1}, ${race?'race week':p.cross?'cross-training':Math.round(t)+' km'}">${p.cross?`<u class="kx" style="height:${h(12)}%"></u>`:`<b>${race?'Race':t}</b><u class="k2" style="height:${h(t-l)}%"></u><u style="--c:var(--${race?'race':'blue'});border-radius:0;height:${h(l)}%"></u>`}${ran?`<s style="height:${h(ran)}%"></s>`:''}${tick(mon(i),i&&mon(i-1))}</button>`}).join('');
- $('plankey').innerHTML='<span class="k1">Long run</span><span class="k2">Other runs</span><span class="kx">Cross-training</span>'+(any?'<span class="k3">What you ran</span>':'');
+  return`<button class="col" data-w="${i}" aria-pressed="${i===sel}" aria-label="Week ${i+1}, ${race?'race week':p.cross?'planned ski week':Math.round(t)+' km'}">${p.cross?`<u class="kx" style="height:${h(12)}%"></u>`:`<b>${race?'Race':t}</b><u class="k2" style="height:${h(t-l)}%"></u><u style="--c:var(--${race?'race':'blue'});border-radius:0;height:${h(l)}%"></u>`}${ran?`<s style="height:${h(ran)}%"></s>`:''}${tick(mon(i),i&&mon(i-1))}</button>`}).join('');
+ $('plankey').innerHTML='<span class="k1">Long run</span><span class="k2">Other runs</span><span class="kx">Planned ski weeks</span>'+(any?'<span class="k3">What you ran</span>':'');
  const w=week(sel),p=P[sel];
  $('detail').innerHTML=`<h3>Week ${sel+1}, from ${fmt(mon(sel),{day:'numeric',month:'long'})}${sel===cur&&now>=0?' (this week)':''}</h3>${p.cross?`<p>${esc(p.cross)}</p>`:`<p class="soft">About ${total(w)} of running. Allow extra for warming up and stops.</p><ol>${w.map(x=>`<li><span>${fmt(x.d,{weekday:'short',day:'numeric',month:'short'})}</span><b>${x.km} km</b><span>${x.kind}, ${say(mins(x))}</span><span class="soft">${esc(x.note)}</span></li>`).join('')}</ol>`}${p.tip?`<p class="soft">${esc(p.tip)}</p>`:''}`;
- $('weeks').innerHTML=P.map((p,i)=>`<tr${i===cur&&now>=0?' class="now"':''}><td>${i+1}</td><td>${fmt(mon(i),{day:'numeric',month:'short'})}</td><td>${i===13?'Marathon':p.cross?'Cross-training':longOf(i)+' km'}</td><td>${i===13?'Race':p.cross?'–':planned(i)+' km'}</td></tr>`).join('');
+ $('weeks').innerHTML=P.map((p,i)=>`<tr${i===cur&&now>=0?' class="now"':''}><td>${i+1}</td><td>${fmt(mon(i),{day:'numeric',month:'short'})}</td><td>${i===13?'Marathon':p.cross?'Ski week':longOf(i)+' km'}</td><td>${i===13?'Race':p.cross?'–':planned(i)+' km'}</td></tr>`).join('');
 }
 $('planRows').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;picked=+b.dataset.w;charts(S.cur);$('planRows').querySelector(`[data-w="${picked}"]`).focus()};
 let S;
@@ -192,13 +192,13 @@ function render(){
  const slow=nx&&(nx.kind==='Easy'||nx.kind==='Long')&&left>0,top2=nx?.kind==='Long'?easyHr()+5:easyHr();
  $('facts').innerHTML=slow?[`Under ${top2} bpm`,`${mmss(fit.thr+105)} to ${mmss(fit.thr+140)} per km`].concat(`About ${say(mins(nx))}`).map(x=>`<li>${x}</li>`).join(''):nx&&left>0?`<li>About ${say(mins(nx))}</li>`:'';
  const last7=sum(runs.filter(r=>{const g=gap(today,day(r.date));return g>=0&&g<7}).map(r=>r.km));
- $('why').textContent=left<0?'Take at least a week off running, then restart with short easy runs.':why.join(' ')||(raw<0?`You ran ${wkm(add(START,-7)).toFixed(0)} km this week${wkm(add(START,-14))?'':other.some(o=>{const d=day(o.date);return o.kind==='Ski'&&d>=add(START,-14)&&d<add(START,-7)})?' after a week of skiing':' after none the week before'}. Week 1 is deliberately lighter so your legs catch up.`:cur>0&&P[cur-1].cross?'Last week was cross-training, so this week starts gently and builds to the long run.':`You've run ${last7.toFixed(0)} km in the last 7 days. The plan stands as written.`);
+ $('why').textContent=left<0?'Take at least a week off running, then restart with short easy runs.':why.join(' ')||(raw<0?`You ran ${wkm(add(START,-7)).toFixed(0)} km this week${wkm(add(START,-14))?'':other.some(o=>{const d=day(o.date);return o.kind==='Ski'&&d>=add(START,-14)&&d<add(START,-7)})?' after a week of skiing':' after none the week before'}. Week 1 is deliberately lighter so your legs catch up.`:cur>0&&P[cur-1].cross?'Last week was a ski week, so this week starts gently and builds to the long run.':`You've run ${last7.toFixed(0)} km in the last 7 days. The plan stands as written.`);
  $('wkh').textContent=raw<0?'Week 1 starts on Monday':`Week ${cur+1} of 14`;
  const mon=add(START,cur*7),did=wkm(mon),goalKm=sum(s.map(x=>x.km));
- $('wkp').textContent=P[cur].cross?'Cross-training week':raw<0?`${goalKm} km planned, about ${total(s)}`:`${did.toFixed(0)} of ${goalKm} km done${s.some(x=>!x.done&&x.d>=today)?`, about ${total(s.filter(x=>!x.done&&x.d>=today))} to go`:''}`;
+ $('wkp').textContent=P[cur].cross?'Planned ski week':raw<0?`${goalKm} km planned, about ${total(s)}`:`${did.toFixed(0)} of ${goalKm} km done${s.some(x=>!x.done&&x.d>=today)?`, about ${total(s.filter(x=>!x.done&&x.d>=today))} to go`:''}`;
  $('wkbar').innerHTML=P[cur].cross?'':`<i style="width:${Math.min(100,100*did/goalKm)}%;background:var(--blue)"></i>`;
  $('days').innerHTML=[...Array(7).keys()].map(k=>{const d=add(mon,k),x=s.find(x=>+x.d===+d),t=fmt(d,{weekday:'short',day:'numeric'})+(+d===+today?', today':'');
-  if(P[cur].cross)return`<li class="run"><span>${t}</span><small>Cross-training</small></li>`;
+  if(P[cur].cross)return`<li class="run"><span>${t}</span><small>Skiing</small></li>`;
   return x?`<li class="${x.done?'done':x===nx?'nxt':'run'}"><span>${t}</span><b>${x.km} km</b><small>${x.kind}${x.done?`<br>Done: ${x.done.km.toFixed(1)} km`:`<br>About ${say(mins(x))}`}${x.done?'':x===nx?'<br>Next':x.d<today&&x.d<asOf?'<br>Missed':''}</small></li>`:`<li class="rest"><span>${t}</span><small>Rest</small></li>`}).join('');
  $('wknote').textContent=P[cur].tip||'';
  const end=Math.floor(gap(asOf,START)/7)+(asOf.getDay()===0?1:0),oldest=runs[runs.length-1],lng=runs.reduce((a,b)=>b.km>a.km?b:a,runs[0]);
