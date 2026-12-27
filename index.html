@@ -93,12 +93,11 @@ const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const gap=(a,b)=>Math.round((a-b)/D);
 const fmt=(d,o={weekday:'short',day:'numeric',month:'short'})=>d.toLocaleDateString('en-GB',o);
 const mmss=s=>Math.floor(Math.round(s)/60)+':'+String(Math.round(s)%60).padStart(2,'0');
-const secs=t=>t.split(':').reduce((a,b)=>a*60+ +b,0);
 const START=day('2026-12-28'),RACE=day('2027-04-04'),now=new Date(),today=add(now,0);
 // date, km, seconds, average heart rate
 let runs=[['2026-12-26',12.68,5149,158],['2026-12-24',6.29,2377,163],['2026-12-21',10.42,3859,161],['2026-12-12',10.64,3827,167],['2026-11-28',10.69,3764,162],['2026-11-05',5.85,2139,166],['2026-10-21',5.08,1788,163],['2026-09-26',14.11,5093,167],['2026-09-23',5.30,1889,165],['2026-09-21',10.27,3647,160]].map(r=>({date:r[0],km:r[1],sec:r[2],hr:r[3]}));
 let asOf=day('2026-12-27');
-let load={date:'2026-12-27',ratio:1.48,short:70,long:47},fit={vo2:'49',thr:329,thrHr:169,mar:'4:34:36'},other=[];
+let load={date:'2026-12-27',ratio:1.48},fit={thr:329,thrHr:169,mar:'4:34:36'},other=[];
 // Each week: runs as [days after Monday, km, kind, note]. `cross` marks a ski week, `tip` replaces the note under the week.
 const P=[
  {runs:[[1,5,'Easy'],[3,6,'Easy'],[5,10,'Long']]},
@@ -195,7 +194,6 @@ $('planRows').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;pick
 let S;
 function render(){
  S=state();const left=gap(RACE,today),{cur,s,nx,why,raw}=S;
- const wl=left%7?`${left} days`:`${left/7} week${left===7?'':'s'}`;
  $('when').textContent=nx&&left>0?`Next run, ${fmt(nx.d,{weekday:'long',day:'numeric',month:'long'})}`:'';
  $('title').textContent=left<0?'Paris is done. Recover well.':left===0?'Race day. Enjoy it.':nx?nx.kind==='Race day'?'Next up: the marathon':`${nx.kind} run, ${nx.km}\u00a0km`:'Paris is close';
  $('nextp').textContent=nx&&left>=0?nx.note:'';
@@ -211,11 +209,9 @@ function render(){
   if(P[cur].cross)return`<li class="run"><span>${t}</span><small>Skiing</small></li>`;
   return x?`<li class="${x.done?'done':x===nx?'nxt':'run'}"><span>${t}</span><b>${x.km} km</b><small>${x.kind}${x.done?`<br>Ran ${x.done.km.toFixed(1)} km`:`<br>${say(mins(x))}`}${!x.done&&x.d<today&&x.d<asOf?'<br>Missed':''}</small></li>`:`<li class="rest"><span>${t}</span><small>Rest</small></li>`}).join('');
  $('wknote').textContent=P[cur].tip||'';
- const end=Math.floor(gap(asOf,START)/7)+(asOf.getDay()===0?1:0),oldest=runs[runs.length-1],lng=runs.reduce((a,b)=>b.km>a.km?b:a,runs[0]);
+ const end=Math.floor(gap(asOf,START)/7)+(asOf.getDay()===0?1:0),lng=runs.reduce((a,b)=>b.km>a.km?b:a,runs[0]);
  const kept=i=>between(add(START,i*7),add(START,i*7+7)).length>=(i>=0&&i<14?Math.min(3,P[i].runs.length):3);
- const nW=Math.min(40,Math.max(1,end-Math.floor(gap(day(oldest.date),START)/7)));let streak=0,best=0;
- for(let i=end-nW;i<end;i++){if(kept(i)){streak++;best=Math.max(best,streak)}else streak=0}
- let now3=0;for(let i=end-1;i>end-nW&&kept(i);i--)now3++;
+ let now3=0;while(kept(end-1-now3))now3++;
  const z=runs.filter(r=>r.zones&&gap(asOf,day(r.date))<=42&&day(r.date)>=SINCE),zt=[0,1,2].map(k=>sum(z.map(r=>r.zones[k]))),za=sum(zt)||1,easyPc=Math.round(100*zt[0]/za),hardPc=Math.round(100*zt[2]/za);
  const r=load.ratio;
  const put=(k,h,p)=>{$('h-'+k).textContent=h;$('p-'+k).textContent=p};
