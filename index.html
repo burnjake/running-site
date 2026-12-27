@@ -94,10 +94,10 @@ const gap=(a,b)=>Math.round((a-b)/D);
 const fmt=(d,o={weekday:'short',day:'numeric',month:'short'})=>d.toLocaleDateString('en-GB',o);
 const mmss=s=>Math.floor(Math.round(s)/60)+':'+String(Math.round(s)%60).padStart(2,'0');
 const START=day('2026-12-28'),RACE=day('2027-04-04'),now=new Date(),today=add(now,0);
-// date, km, seconds, average heart rate
-let runs=[['2026-12-26',12.68,5149,158],['2026-12-24',6.29,2377,163],['2026-12-21',10.42,3859,161],['2026-12-12',10.64,3827,167],['2026-11-28',10.69,3764,162],['2026-11-05',5.85,2139,166],['2026-10-21',5.08,1788,163],['2026-09-26',14.11,5093,167],['2026-09-23',5.30,1889,165],['2026-09-21',10.27,3647,160]].map(r=>({date:r[0],km:r[1],sec:r[2],hr:r[3]}));
+// used only if data.json can't be loaded
+let runs=[['2026-12-26',12.68],['2026-12-24',6.29],['2026-12-21',10.42]].map(([date,km])=>({date,km})),longest=16.16;
 let asOf=day('2026-12-27');
-let load={date:'2026-12-27',ratio:1.48},fit={thr:329,thrHr:169,mar:'4:34:36'},other=[];
+let load={date:'2026-12-27',ratio:1.48},fit={thr:329,thrHr:169,mar:'4:34:36'};
 // Each week: runs as [days after Monday, km, kind, note]. `cross` marks a ski week, `tip` replaces the note under the week.
 const P=[
  {runs:[[1,5,'Easy'],[3,6,'Easy'],[5,10,'Long']]},
@@ -201,7 +201,7 @@ function render(){
  const slow=nx&&(nx.kind==='Easy'||nx.kind==='Long')&&left>0,top2=nx?.kind==='Long'?easyHr()+5:easyHr();
  $('facts').innerHTML=slow?[...(/bpm/.test(nx.note)?[]:[`Under ${top2} bpm`]),`${mmss(fit.thr+105)} to ${mmss(fit.thr+140)} per km`].concat(`About ${say(mins(nx))}`).map(x=>`<li>${x}</li>`).join(''):nx&&left>0?`<li>About ${say(mins(nx))}</li>`:'';
  const last7=sum(runs.filter(r=>{const g=gap(today,day(r.date));return g>=0&&g<7}).map(r=>r.km));
- $('why').textContent=left<0?'Take at least a week off running, then restart with short easy runs.':why.join(' ')||(raw<0?`You ran ${wkm(add(START,-7)).toFixed(0)} km this week${wkm(add(START,-14))?'':other.some(o=>{const d=day(o.date);return o.kind==='Ski'&&d>=add(START,-14)&&d<add(START,-7)})?' after a week of skiing':' after none the week before'}. Week 1 is deliberately lighter so your legs catch up.`:cur>0&&P[cur-1].cross?'Last week was a ski week, so this week starts gently and builds to the long run.':`You've run ${last7.toFixed(0)} km in the last 7 days. The plan stands as written.`);
+ $('why').textContent=left<0?'Take at least a week off running, then restart with short easy runs.':why.join(' ')||(raw<0?`You ran ${wkm(add(START,-7)).toFixed(0)} km this week. Week 1 is deliberately lighter so your legs catch up.`:cur>0&&P[cur-1].cross?'Last week was a ski week, so this week starts gently and builds to the long run.':`You've run ${last7.toFixed(0)} km in the last 7 days. The plan stands as written.`);
  $('wkh').textContent=raw<0?'Week 1 starts on Monday':`Week ${cur+1} of 14`;
  const mon=add(START,cur*7),did=wkm(mon),goalKm=sum(s.map(x=>x.km));
  $('wkp').textContent=P[cur].cross?'Planned ski week':raw<0?`${goalKm} km planned, about ${total(s)}`:`${did.toFixed(0)} of ${goalKm} km done${s.some(x=>!x.done&&x.d>=today)?`, about ${total(s.filter(x=>!x.done&&x.d>=today))} to go`:''}`;
@@ -209,7 +209,7 @@ function render(){
   if(P[cur].cross)return`<li class="run"><span>${t}</span><small>Skiing</small></li>`;
   return x?`<li class="${x.done?'done':x===nx?'nxt':'run'}"><span>${t}</span><b>${x.km} km</b><small>${x.kind}${x.done?`<br>Ran ${x.done.km.toFixed(1)} km`:`<br>${say(mins(x))}`}${!x.done&&x.d<today&&x.d<asOf?'<br>Missed':''}</small></li>`:`<li class="rest"><span>${t}</span><small>Rest</small></li>`}).join('');
  $('wknote').textContent=P[cur].tip||'';
- const end=Math.floor(gap(asOf,START)/7)+(asOf.getDay()===0?1:0),lng=runs.reduce((a,b)=>b.km>a.km?b:a,runs[0]);
+ const end=Math.floor(gap(asOf,START)/7)+(asOf.getDay()===0?1:0);
  const kept=i=>between(add(START,i*7),add(START,i*7+7)).length>=(i>=0&&i<14?Math.min(3,P[i].runs.length):3);
  let now3=0;while(kept(end-1-now3))now3++;
  const z=runs.filter(r=>r.zones&&gap(asOf,day(r.date))<=42&&day(r.date)>=SINCE),zt=[0,1,2].map(k=>sum(z.map(r=>r.zones[k]))),za=sum(zt)||1,easyPc=Math.round(100*zt[0]/za),hardPc=Math.round(100*zt[2]/za);
@@ -222,7 +222,7 @@ function render(){
  $('mix').innerHTML=z.length?`<span>Your runs</span><span class="stack">${[['easy',easyPc],['mid',mid],['hard',hardPc]].map(([c,v])=>`<i class="${c}" style="width:${v}%">${lab(v)}</i>`).join('')}</span><span>Aim for</span><span class="stack"><i class="easy" style="width:80%">about 80% easy</i><i class="mid" style="width:20%"></i></span>`:'';
  $('efforts').innerHTML=runs.filter(r=>r.zones&&day(r.date)>=SINCE).slice(0,10).map(r=>`<span>${fmt(day(r.date),{day:'numeric',month:'short'})}</span>${stack(r.zones)}<span>${r.km.toFixed(1)} km</span>`).join('');
  const focus=advice(r,S.cur,left,z.length?easyPc:100,now3);$('push').hidden=!focus.length;$('focus').innerHTML=focus.map(([h,t])=>`<li><h3>${h}</h3><p>${t}</p></li>`).join('');
- const t=fit.thr;$('pred').textContent=fit.mar;$('far').textContent=lng.km.toFixed(1);
+ const t=fit.thr;$('pred').textContent=fit.mar;$('far').textContent=longest.toFixed(1);
  const A=110,B=190,e=easyHr(),h=fit.thrHr;
  $('hr').innerHTML=[['easy','Easy',A,e],['mid','Moderate',e,h],['hard','Hard',h,B]].map(([c,n,a,b])=>`<i class="${c}" style="width:${100*(b-a)/(B-A)}%">${n}</i>`).join('');
  $('hrs').innerHTML=[e,h].map(v=>`<span style="left:${100*(v-A)/(B-A)}%">${v}</span>`).join('');
@@ -249,9 +249,9 @@ document.addEventListener('touchend',e=>{if(!from||e.target.tagName==='SELECT')r
 (async()=>{
  try{
   const d=await(await fetch('data.json',{cache:'no-store'})).json();
-  const a=d.runs.filter(r=>/^\d{4}-\d\d-\d\d$/.test(r.date)&&r.km>0&&r.sec>0).sort((x,y)=>y.date<x.date?-1:1);
-  if(!a.length||!/^\d{4}-\d\d-\d\d$/.test(d.updated)||!(d.load.ratio>0)||!(d.fit.thr>0))throw 0;
-  runs=a;load=d.load;fit={thrHr:169,...d.fit};other=d.other||[];asOf=day(d.updated);render();
+  const a=d.runs.filter(r=>/^\d{4}-\d\d-\d\d$/.test(r.date)&&r.km>0).sort((x,y)=>y.date<x.date?-1:1);
+  if(!a.length||!/^\d{4}-\d\d-\d\d$/.test(d.updated)||!(d.longest>0)||!(d.load.ratio>0)||!(d.fit.thr>0))throw 0;
+  runs=a;load=d.load;fit={thrHr:169,...d.fit};longest=d.longest;asOf=day(d.updated);render();
   $('status').textContent='COROS log updated '+fmt(asOf,{day:'numeric',month:'long',year:'numeric'})+'.';
  }catch{$('status').textContent='Could not load the latest log. Showing the one saved on 27 December 2026.'}
 })();
