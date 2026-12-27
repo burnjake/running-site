@@ -50,8 +50,13 @@ footer{color:var(--soft);font-size:14px}footer div{max-width:1080px;margin:auto;
 @media(max-width:760px){nav div{justify-content:space-between}nav button{padding:0 5px;font-size:15px}.hero{grid-template-columns:minmax(0,1fr)}.count{text-align:left;display:flex;align-items:baseline;gap:10px}.count b{font-size:44px}
 .days{grid-template-columns:minmax(0,1fr);gap:6px}.days li{min-height:0;display:grid;grid-template-columns:84px 74px minmax(0,1fr);align-items:center;gap:0 8px;padding:10px 14px}.days b{font-size:20px}.days .rest{padding-block:5px;background:none}.days small{grid-column:3}
 .chart{height:210px;padding-left:22px}.col b{font-size:12px}.col em{font-size:12px}.detail li{grid-template-columns:88px 58px minmax(0,1fr)}td,th{padding-left:8px}.detail li .soft{grid-column:1/-1}.weeks :is(td,th):first-child{width:48px}.weeks :is(td,th):last-child{padding-left:16px}.eff.big{grid-template-columns:92px minmax(0,1fr)}}
+.map{position:relative;margin:28px 0 18px}.map svg{display:block;width:100%;overflow:hidden}.map path{fill:none;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}.river{stroke:var(--wash);stroke-width:12}.way{stroke:var(--deep);stroke-width:3.5}
+.map span{position:absolute;transform:translate(-50%,-50%);min-width:24px;padding:0 5px;border-radius:12px;background:var(--deep);color:var(--bg);font:600 13px/22px Figtree,sans-serif;text-align:center}.map .st,.map .fi{background:var(--race)}.map .st{transform:translate(0,-60%)}.map .fi{transform:translate(-100%,-60%)}
+.map small{position:absolute;transform:translate(-50%,-50%);font-size:14px;color:var(--soft);white-space:nowrap}
+.along :is(td,th){vertical-align:top}.along :is(td,th):first-child{width:48px;color:var(--soft)}.along :is(td,th):nth-child(2){text-align:left;white-space:normal}.along td .soft{display:block}
+a{color:var(--deep)}@media(max-width:760px){.map small{display:none}.map{margin-inline:-6px}.map span{font-size:12px;line-height:18px;min-width:20px;padding:0 4px}.map .up{transform:translate(-50%,-115%)}.map .dn{transform:translate(-50%,15%)}.map .st{transform:translate(0,-85%)}.river{stroke-width:8}.way{stroke-width:3}}
 </style></head><body>
-<nav><div role="tablist" aria-label="Sections"><button role="tab" id="t-week" aria-controls="p-week" aria-selected="true" tabindex="0">Week</button><button role="tab" id="t-progress" aria-controls="p-progress" aria-selected="false" tabindex="-1">Progress</button><button role="tab" id="t-plan" aria-controls="p-plan" aria-selected="false" tabindex="-1">Plan</button><button role="tab" id="t-paces" aria-controls="p-paces" aria-selected="false" tabindex="-1">Paces</button></div></nav>
+<nav><div role="tablist" aria-label="Sections"><button role="tab" id="t-week" aria-controls="p-week" aria-selected="true" tabindex="0">Week</button><button role="tab" id="t-progress" aria-controls="p-progress" aria-selected="false" tabindex="-1">Progress</button><button role="tab" id="t-plan" aria-controls="p-plan" aria-selected="false" tabindex="-1">Plan</button><button role="tab" id="t-paces" aria-controls="p-paces" aria-selected="false" tabindex="-1">Paces</button><button role="tab" id="t-route" aria-controls="p-route" aria-selected="false" tabindex="-1">Route</button></div></nav>
 <main>
 <section role="tabpanel" id="p-week" aria-labelledby="t-week" tabindex="0">
 <div class="hero"><div><p id="when"></p><h1 id="title">Paris marathon coach</h1><p id="nextp"></p><ul class="facts" id="facts"></ul></div><p class="count" id="count"></p></div>
@@ -71,6 +76,12 @@ footer{color:var(--soft);font-size:14px}footer div{max-width:1080px;margin:auto;
 <div class="card"><h2>Pace for each kind of run</h2><table><thead><tr><th>Run</th><th>Pace per km</th><th>You can say</th></tr></thead><tbody id="paceCards"></tbody></table></div>
 <div class="card"><div class="head"><h2>Race day at an even pace</h2><p><label for="goal">Goal </label><select id="goal"><option value="275">4:35</option><option value="285">4:45</option><option value="300" selected>5:00</option><option value="315">5:15</option></select></p></div><table><thead><tr><th>10 km</th><th>Halfway</th><th>30 km</th><th>Finish</th></tr></thead><tbody id="splits"></tbody></table>
 <p class="soft" style="margin-top:16px">COROS predicts <span id="pred"></span>, but that assumes endurance your log does not show yet: your longest run is <span id="far"></span> km. 5:00 is the safer working goal. Settle on one after the 24 km run in week 7.</p></div>
+</section>
+<section role="tabpanel" id="p-route" aria-labelledby="t-route" tabindex="0" hidden>
+<div class="card"><h2>One loop through Paris, with the hard climb near 32 km</h2><p class="soft">The 2027 course, simplified. Numbers are kilometres.</p>
+<div class="map" role="img" aria-label="Simplified map of the course, from the Champs-Élysées east to Nation, south to Place d’Italie, back past Notre-Dame, through the Left Bank, then west to the Bois de Boulogne and the finish on Avenue Foch"><svg viewBox="0 0 2040 860" aria-hidden="true"><path class="river" d="M1870 930L1780 800L1680 655L1520 485L1420 415L1300 330L1110 265L950 222L820 227L720 245L650 320L460 540L410 640L250 900"/><path class="way" d="M842 118L930 162L980 180L1008 168L1030 124L1104 104L1118 60L1140 72L1136 120L1170 235L1148 265L1145 288L1222 308L1234 272L1338 322L1565 410L1547 245L1583 220L1700 328L1658 445L1720 464L1890 500L1888 552L1978 562L1952 664L1788 675L1694 643L1660 680L1510 775L1420 820L1408 800L1520 743L1650 666L1500 490L1480 440L1460 423L1376 380L1330 355L1292 460L1258 444L1147 400L1136 490L1134 565L1186 645L1184 675L1138 752L1020 695L1007 643L985 552L947 527L910 548L842 478L823 512L760 448L815 395L752 333L765 285L912 285L908 232L915 202L780 208L675 245L642 290L602 305L510 330L393 322L347 345L323 338L268 467L255 508L55 505L52 410L162 155L325 65L323 105L337 134L330 175L373 245L453 85L468 77L686 42"/></svg><small style="left:58.6%;top:4.7%">Opéra</small><small style="left:76.7%;top:53.3%">Bastille</small><small style="left:95.3%;top:53.5%">Nation</small><small style="left:63.7%;top:91.9%">Place d’Italie</small><small style="left:63.7%;top:58.7%">Notre-Dame</small><small style="left:42.6%;top:76.2%">Montparnasse</small><small style="left:28.4%;top:29.1%">Trocadéro</small><small style="left:11.8%;top:32.0%">Boulogne</small><span class="st" style="left:41.3%;top:13.7%">Start</span><span class="up" style="left:65.6%;top:37.4%">5</span><span style="left:81.3%;top:51.7%">10</span><span style="left:74.0%;top:90.1%">15</span><span class="dn" style="left:67.5%;top:44.2%">20</span><span style="left:49.4%;top:74.8%">25</span><span style="left:44.5%;top:27.0%">30</span><span style="left:13.1%;top:54.3%">35</span><span style="left:16.5%;top:15.6%">40</span><span class="fi" style="left:33.6%;top:4.9%">Finish</span></div>
+<p class="soft">See the <a href="https://www.asicsmarathondeparis.com/fr/preparer-mon-marathon/le-parcours/">official map</a>. An interactive one with the aid stations is due later.</p></div>
+<div class="card"><h2>What to expect along the way</h2><p class="soft" id="routeNote"></p><table class="along"><thead><tr><th>Km</th><th>Place</th><th>Time</th></tr></thead><tbody id="routeRows"></tbody></table></div>
 </section>
 </main>
 <footer><div id="status">Showing the log saved on 27 December 2026.</div></footer>
@@ -165,6 +176,8 @@ function advice(r,cur,left,easyPc,streak){
 }
 // Progress ignores runs from before this Monday, two weeks before the plan starts
 const SINCE=add(START,-14);
+// Course from the organiser's 2027 map. Kilometres between its 5 km marks are read off the map, so they are rounded.
+const ROUTE=[[0,'Champs-Élysées','Downhill and crowded. Go slower than feels right.'],[2,'Opéra','A short climb, then down to the Louvre. Keep the effort easy.'],[7,'Bastille','You should still be able to chat.'],[11,'Nation','Expect a big crowd. Do not speed up with it.'],[16,'Place d’Italie','A small climb, then a sharp turn back to the river.'],[21,'Notre-Dame','Halfway. You should feel comfortable, not tired.'],[25,'Montparnasse','Mostly downhill from here to the river. Relax and keep eating.'],[30,'Pont Alexandre III','The last river crossing. Now it gets hard for everyone.'],[32,'Trocadéro','The toughest climb, about 500 m long. Walk it if you need to.'],[35,'Bois de Boulogne','Quieter, for about 6 km. Count down one kilometre at a time.'],[42.195,'Avenue Foch','The finish, facing the Arc de Triomphe.']];
 let picked=null;
 function charts(cur){
  const now=Math.floor(gap(today,START)/7),mon=i=>add(START,i*7);
@@ -221,18 +234,20 @@ function render(){
  $('hrs').innerHTML=[e,h].map(v=>`<span style="left:${100*(v-A)/(B-A)}%">${v}</span>`).join('');
  $('paceCards').innerHTML=[['easy','Easy, long',`${mmss(t+105)}–${mmss(t+140)}`,'Full sentences'],['mid','Marathon',mmss(goal*60/42.195),'Short phrases'],['hard','Tempo',`${mmss(t+5)}–${mmss(t+20)}`,'A few words']].map(([c,n,p,f])=>`<tr><td><span class="chip ${c}">${n}</span></td><td><b>${p}</b></td><td>${f}</td></tr>`).join('');
  $('splits').innerHTML='<tr>'+[10,21.0975,30,42.195].map(k=>`<td><b>${hm(goal*60*k/42.195)}</b></td>`).join('')+'</tr>';
+ $('routeNote').textContent=`Times are for an even ${hm(goal*60)} finish, without stops. Change your goal on Paces.`;
+ $('routeRows').innerHTML=ROUTE.map(([k,p,n])=>`<tr><td>${Math.round(k)}</td><td><b>${p}</b><span class="soft">${n}</span></td><td>${hm(goal*60*k/42.195)}</td></tr>`).join('');
  charts(cur);
 }
 render();
 $('goal').onchange=e=>{goal=+e.target.value;try{localStorage.setItem('goal',goal)}catch{}render()};
 
-// tabs: click, swipe, arrow keys, 1 to 4, or a link such as #plan
-const TABS=['week','progress','plan','paces'];let tab=0;
+// tabs: click, swipe, arrow keys, 1 to 5, or a link such as #plan
+const TABS=['week','progress','plan','paces','route'];let tab=0;
 const show=(n,focus)=>{tab=(n+TABS.length)%TABS.length;TABS.forEach((k,i)=>{const b=$('t-'+k),on=i===tab;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$('p-'+k).hidden=!on});if(focus)$('t-'+TABS[tab]).focus();scrollTo(0,0)};
 const go=(n,focus)=>{show(n,focus);history.replaceState(null,'','#'+TABS[tab])};
 const fromLink=()=>show(Math.max(0,TABS.indexOf(location.hash.slice(1))));
 TABS.forEach((k,i)=>$('t-'+k).onclick=()=>go(i));addEventListener('hashchange',fromLink);fromLink();
-document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.target.tagName==='SELECT')return;const f=e.target.getAttribute?.('role')==='tab';if(e.key==='ArrowRight')go(tab+1,f);else if(e.key==='ArrowLeft')go(tab-1,f);else if(/^[1-4]$/.test(e.key))go(e.key-1,f)});
+document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.target.tagName==='SELECT')return;const f=e.target.getAttribute?.('role')==='tab';if(e.key==='ArrowRight')go(tab+1,f);else if(e.key==='ArrowLeft')go(tab-1,f);else if(/^[1-5]$/.test(e.key))go(e.key-1,f)});
 let from=null;document.addEventListener('touchstart',e=>{from=e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
 document.addEventListener('touchend',e=>{if(!from||e.target.tagName==='SELECT')return;const x=e.changedTouches[0].clientX-from[0],y=e.changedTouches[0].clientY-from[1];from=null;const n=tab+(x<0?1:-1);if(Math.abs(x)>60&&Math.abs(x)>2*Math.abs(y)&&n>=0&&n<TABS.length)go(n)},{passive:true});
 
