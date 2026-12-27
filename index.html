@@ -40,16 +40,16 @@ button.col{cursor:pointer;border-radius:6px 6px 0 0}button.col:hover{background:
 .eff{display:grid;grid-template-columns:74px minmax(0,1fr) 62px;gap:7px 12px;align-items:center;margin-top:10px}.eff>:nth-child(3n){text-align:right}
 .stack{display:flex;gap:2px;height:18px}.stack i{background:var(--c);border-radius:3px;font:600 14px/30px Figtree,sans-serif;text-align:center;overflow:hidden;white-space:nowrap}.big .stack{height:30px}
 .eff.big{grid-template-columns:104px minmax(0,1fr);margin:14px 0 20px}.eff.big>:nth-child(3n){text-align:left}
-table{width:100%;border-collapse:collapse}th{font-weight:500;color:var(--soft)}td,th{text-align:right;padding:10px 0 10px 14px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left;padding-left:0}tr.now td{background:color-mix(in srgb,var(--wash) 62%,var(--card))}
+table{width:100%;border-collapse:collapse}th{font-weight:500;color:var(--soft)}td,th{text-align:right;padding:10px 0 10px 14px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left;padding-left:0}.weeks :is(td,th):first-child{width:64px;color:var(--soft)}.weeks :is(td,th):nth-child(2){text-align:left}tr.now td{background:color-mix(in srgb,var(--wash) 62%,var(--card))}
 td,th{white-space:nowrap}td .stack{height:12px;margin-top:4px}td.d{width:38%}.chip,.stack i,.hr i{color:#fff}.chip{display:inline-block;border-radius:6px;padding:2px 9px;background:var(--c)}
-.detail{border-top:1px solid var(--line);padding-top:18px}.detail li{display:grid;grid-template-columns:104px 74px minmax(0,1fr);gap:0 12px;padding:8px 0}.detail ol{list-style:none}
+.detail{border-top:1px solid var(--line);padding-top:18px}.detail li{display:grid;grid-template-columns:104px 74px minmax(0,1fr);gap:0 12px;padding:8px 0}.detail ol{list-style:none}.detail li .soft{grid-column:3}
 select,.more{font:inherit;font-weight:600;min-height:44px;padding:0 14px;border:1px solid var(--soft);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}.more{margin-top:18px}
 .hr{display:flex;height:44px;border-radius:8px;overflow:hidden;margin:16px 0 6px}.hr i{background:var(--c);font:600 15px/44px Figtree,sans-serif;text-align:center}
 .hrs{position:relative;height:24px;color:var(--soft);font-size:14px}.hrs span{position:absolute;transform:translateX(-50%)}
 #p-notes p+p{margin-top:14px}a{color:var(--deep)}footer{color:var(--soft);font-size:14px}footer div{max-width:1080px;margin:auto;padding:0 clamp(16px,3vw,32px) 28px}
 @media(max-width:760px){nav div{justify-content:space-between}nav button{padding:0 5px;font-size:15px}.hero{grid-template-columns:minmax(0,1fr)}.count{text-align:left;display:flex;align-items:baseline;gap:10px}.count b{font-size:44px}
 .days{grid-template-columns:minmax(0,1fr);gap:6px}.days li{min-height:0;display:grid;grid-template-columns:84px 74px minmax(0,1fr);align-items:center;gap:0 8px;padding:10px 14px}.days b{font-size:20px}.days .rest{padding-block:5px;background:none}.days small{grid-column:3}
-.chart{height:210px;padding-left:22px}.col b{font-size:12px}.col em{font-size:12px}.detail li{grid-template-columns:88px 58px minmax(0,1fr)}td,th{padding-left:8px}.wd{display:none}.detail .soft{grid-column:1/-1}.eff.big{grid-template-columns:92px minmax(0,1fr)}}
+.chart{height:210px;padding-left:22px}.col b{font-size:12px}.col em{font-size:12px}.detail li{grid-template-columns:88px 58px minmax(0,1fr)}td,th{padding-left:8px}.wd{display:none}.detail li .soft{grid-column:1/-1}.weeks :is(td,th):first-child{width:48px}.weeks :is(td,th):last-child{padding-left:16px}.eff.big{grid-template-columns:92px minmax(0,1fr)}}
 </style></head><body>
 <nav><div role="tablist" aria-label="Sections"><button role="tab" id="t-week" aria-controls="p-week" aria-selected="true" tabindex="0">Week</button><button role="tab" id="t-progress" aria-controls="p-progress" aria-selected="false" tabindex="-1">Progress</button><button role="tab" id="t-plan" aria-controls="p-plan" aria-selected="false" tabindex="-1">Plan</button><button role="tab" id="t-paces" aria-controls="p-paces" aria-selected="false" tabindex="-1">Paces</button><button role="tab" id="t-runs" aria-controls="p-runs" aria-selected="false" tabindex="-1">Runs</button><button role="tab" id="t-notes" aria-controls="p-notes" aria-selected="false" tabindex="-1">Notes</button></div></nav>
 <main>
@@ -64,7 +64,7 @@ select,.more{font:inherit;font-weight:600;min-height:44px;padding:0 14px;border:
 </section>
 <section role="tabpanel" id="p-plan" aria-labelledby="t-plan" tabindex="0" hidden>
 <div class="card"><h2 id="h-plan">Long runs build to 32 km, then ease off for the race</h2><p class="soft">Kilometres planned each week. Choose a week to see its runs.</p><div class="chart" id="planRows" role="group" aria-label="Planned weeks"></div><p class="key" id="plankey"></p><div class="detail" id="detail" aria-live="polite"></div></div>
-<div class="card"><h2>Every week</h2><table><thead><tr><th>Week</th><th>Long run</th><th>Total</th></tr></thead><tbody id="weeks"></tbody></table></div>
+<div class="card"><h2>Every week</h2><table class="weeks"><thead><tr><th>Week</th><th>Starts</th><th>Long run</th><th>Total</th></tr></thead><tbody id="weeks"></tbody></table></div>
 </section>
 <section role="tabpanel" id="p-paces" aria-labelledby="t-paces" tabindex="0" hidden>
 <div class="card"><h2>Run most of your kilometres in the green</h2><p class="soft">Heart rate in beats per minute. If your watch and your breathing disagree, trust your breathing.</p><div class="hr" id="hr"></div><div class="hrs" id="hrs"></div></div>
@@ -181,8 +181,8 @@ function charts(cur){
   return`<button class="col" data-w="${i}" aria-pressed="${i===sel}" aria-label="Week ${i+1}, ${race?'race week':p.cross?'cross-training':Math.round(t)+' km'}">${p.cross?`<u class="kx" style="height:${h(12)}%"></u>`:`<b>${race?'Race':t}</b><u class="k2" style="height:${h(t-l)}%"></u><u style="--c:var(--${race?'race':'blue'});border-radius:0;height:${h(l)}%"></u>`}${ran?`<s style="height:${h(ran)}%"></s>`:''}${tick(mon(i),i&&mon(i-1))}</button>`}).join('');
  $('plankey').innerHTML='<span class="k1">Long run</span><span class="k2">Other runs</span><span class="kx">Cross-training</span>'+(any?'<span class="k3">What you ran</span>':'');
  const w=week(sel),p=P[sel];
- $('detail').innerHTML=`<h3>Week ${sel+1}, from ${fmt(mon(sel),{day:'numeric',month:'long'})}${sel===cur&&now>=0?' (this week)':''}</h3>${p.cross?`<p>${esc(p.cross)}</p>`:`<ol>${w.map(x=>`<li><span>${fmt(x.d,{weekday:'short',day:'numeric',month:'short'})}</span><b>${x.km} km</b><span>${x.kind}<br><span class="soft">${esc(x.note)}</span></span></li>`).join('')}</ol>`}${p.tip?`<p class="soft">${esc(p.tip)}</p>`:''}`;
- $('weeks').innerHTML=P.map((p,i)=>`<tr${i===cur&&now>=0?' class="now"':''}><td>${i+1}. ${fmt(mon(i),{day:'numeric',month:'short'})}</td><td>${i===13?'Marathon':p.cross?'Cross-training':longOf(i)+' km'}</td><td>${i===13?'Race':p.cross?'–':planned(i)+' km'}</td></tr>`).join('');
+ $('detail').innerHTML=`<h3>Week ${sel+1}, from ${fmt(mon(sel),{day:'numeric',month:'long'})}${sel===cur&&now>=0?' (this week)':''}</h3>${p.cross?`<p>${esc(p.cross)}</p>`:`<ol>${w.map(x=>`<li><span>${fmt(x.d,{weekday:'short',day:'numeric',month:'short'})}</span><b>${x.km} km</b><span>${x.kind}</span><span class="soft">${esc(x.note)}</span></li>`).join('')}</ol>`}${p.tip?`<p class="soft">${esc(p.tip)}</p>`:''}`;
+ $('weeks').innerHTML=P.map((p,i)=>`<tr${i===cur&&now>=0?' class="now"':''}><td>${i+1}</td><td>${fmt(mon(i),{day:'numeric',month:'short'})}</td><td>${i===13?'Marathon':p.cross?'Cross-training':longOf(i)+' km'}</td><td>${i===13?'Race':p.cross?'–':planned(i)+' km'}</td></tr>`).join('');
 }
 $('planRows').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;picked=+b.dataset.w;charts(S.cur);$('planRows').querySelector(`[data-w="${picked}"]`).focus()};
 $('more').onclick=()=>{all=!all;render()};
