@@ -26,8 +26,8 @@ h1{font-size:clamp(30px,5vw,46px);line-height:1.08;font-weight:700;text-wrap:bal
 .days{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:16px 0}
 .days li{border-radius:10px;padding:12px;background:color-mix(in srgb,var(--bg) 75%,var(--card));min-height:136px}.days .run{background:color-mix(in srgb,var(--wash) 62%,var(--card))}.days .nxt{background:var(--deep);color:var(--bg)}.days .done{background:color-mix(in srgb,var(--easy) 30%,var(--card))}
 .days b{display:block;font-size:24px;line-height:1.3;font-weight:700}.days span{display:block}.days small{font-size:14px;line-height:1.35;display:block}.days .rest{color:var(--soft)}
-.gauges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,24px)}
-.gauges .v{font-size:32px;font-weight:700;line-height:1.15}.gauges .v small{font-size:16px;font-weight:500;color:var(--soft)}
+.gauges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,24px)}
+.gauges .v{font-size:32px;font-weight:700;line-height:1.15}.gauges .v small{display:block;font-size:16px;line-height:1.5;font-weight:500;color:var(--soft)}
 .scale{display:flex;justify-content:space-between;color:var(--soft);font-size:14px;margin-bottom:10px}
 .key{display:flex;flex-wrap:wrap;gap:4px 20px;margin:12px 0;max-width:none;color:var(--soft);font-size:15px}.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px;background:var(--c)}
 .easy{--c:var(--easy)}.mid{--c:var(--mid)}.hard{--c:var(--hard)}.k1{--c:var(--blue)}.k2{--c:var(--pale)}.k3{--c:var(--ink)}.kx{--c:repeating-linear-gradient(45deg,var(--soft) 0 1px,var(--line) 1px 5px)}
@@ -57,6 +57,7 @@ select,.more{font:inherit;font-weight:600;min-height:44px;padding:0 14px;border:
 <section role="tabpanel" id="p-week" aria-labelledby="t-week" tabindex="0">
 <div class="hero"><div><p id="when"></p><h1 id="title">Paris marathon coach</h1><p id="nextp"></p><ul class="facts" id="facts"></ul></div><p class="count" id="count"></p></div>
 <div class="card"><div class="head"><h2 id="wkh">This week</h2><p id="wkp" class="soft"></p></div><div class="track" id="wkbar"></div><ol class="days" id="days"></ol><p id="why"></p><p id="wknote" class="soft" style="margin-top:8px"></p></div>
+<div class="card" id="push"></div>
 <div class="gauges" id="gauges"></div>
 </section>
 <section role="tabpanel" id="p-progress" aria-labelledby="t-progress" tabindex="0" hidden>
@@ -81,7 +82,7 @@ select,.more{font:inherit;font-weight:600;min-height:44px;padding:0 14px;border:
 <p>This is general training guidance, not medical advice. Skip a run if pain changes how you run, and see a professional if it lasts more than a few days. Get chest pain, fainting or unusual breathlessness checked urgently.</p>
 <p>On runs longer than about 90 minutes, practise the food and drink you plan to use on race day.</p>
 <p>Easy means under 89% of your threshold heart rate, and hard means at or above it. COROS estimates the threshold, so treat the limits as a guide.</p>
-<p>The healthy range for training load and the 80% guide for easy running are common rules of thumb, not personal advice.</p>
+<p>The advice on how hard to go compares your last week of training, measured by COROS, with what you normally do. That comparison and the 80% guide for easy running are common rules of thumb, not personal advice.</p>
 <p>Race date used: Sunday 4 April 2027, as reported by <a href="https://www.redbull.com/fr-fr/marathon-paris-2027">Red Bull France</a>. At least one listing says 11 April, so check your race entry.</p></div>
 </section>
 </main>
@@ -140,7 +141,7 @@ function state(){
   const before=add(START,(i-1)*7);
   if(i>0&&i<13&&list.length&&!P[i-1].cross&&asOf>=add(before,6)&&between(before,add(before,7)).length<2){const easy=Math.max(...P[i-1].runs.filter(x=>x[2]!=='Long').map(x=>x[1]));list.forEach(y=>{if(y.done||y.kind==='Long')return;y.km=Math.min(y.km,easy);y.kind='Easy';y.note=`Under ${easyHr()} bpm. Just get back into the rhythm.`});why.push('You ran less than twice last week, so this week has no hard running. Just get back into the rhythm.')}
   const x=list.find(y=>!y.done&&y.d>=today);
-  if(i<13&&x&&load.ratio>1.5&&gap(today,day(load.date))<=3){x.km=Math.max(3,Math.round(x.km*.75));x.kind=x.kind==='Long'?'Long':'Easy';x.note='Shortened and kept easy while your load settles.';why.push(`Your load ratio is ${load.ratio}, so the next run is shorter and easy.`)}
+  if(i<13&&x&&load.ratio>1.5&&gap(today,day(load.date))<=3){x.km=Math.max(3,Math.round(x.km*.75));x.kind=x.kind==='Long'?'Long':'Easy';x.note='Shortened and kept easy while your body catches up.';why.push(`You did much more than usual over the last week, so the next run is shorter and easy.`)}
  };
  adjust(s,cur);
  let nx=s.find(x=>!x.done&&x.d>=today);
@@ -154,6 +155,17 @@ const tick=(d,prev)=>`<em>${d.getDate()}\n${(prev?prev.getMonth()!==d.getMonth()
 const stack=z=>{const a=sum(z)||1;return`<span class="stack">${['easy','mid','hard'].map((c,i)=>z[i]?`<i class="${c}" style="width:${100*z[i]/a}%"></i>`:'').join('')}</span>`};
 const hm=s=>`${Math.floor(Math.round(s/60)/60)}:${String(Math.round(s/60)%60).padStart(2,'0')}`;
 const span=(a,b)=>b<5400?`${Math.round(a/60)} to ${Math.round(b/60)} min`:`${hm(a)} to ${hm(b)} hours`;
+// How hard to go now. The number itself (last week's training against usual) stays off the page.
+function advice(r,cur,left){
+ if(left<=0||!r||gap(today,day(load.date))>4)return null;
+ const pc=Math.round(Math.abs(r-1)*10)*10,more=`You did about ${pc}% more than usual over the last week`;
+ if(P[cur].cross)return['Count this week as training','Your legs are working even without running. Rest when you feel tired.'];
+ if(r>1.5)return['Ease off for a few days',`${more}, which is a big jump. Rest today if you can, and keep your next run short and easy.`];
+ if(r>1.3)return['Hold steady for a few days',`${more}, so your body is still catching up. Do the planned runs, keep them easy and add nothing extra. If your legs feel heavy, take another rest day.`];
+ if(cur>=11)return['Save your legs for Paris','Doing less now is the plan. Do the runs as written, and do not add any to make up for lost time.'];
+ if(r<.8)return['You have room to do more',`You did about ${pc}% less than usual over the last week. Follow the plan from here, but do not try to catch up on missed runs.`];
+ return['Carry on with the plan','Your last week was close to what your body is used to. Do the planned runs as written.'];
+}
 let picked=null,all=false;
 function charts(cur){
  const now=Math.floor(gap(today,START)/7),mon=i=>add(START,i*7);
@@ -206,8 +218,8 @@ function render(){
  const recent=Math.max(0,...runs.filter(r=>gap(today,day(r.date))<=42).map(r=>r.km)),peakL=27,pc=(v,a,b)=>Math.max(0,Math.min(100,100*(v-a)/(b-a)));
  const G=(h,v,track,lo,hi,p)=>`<div class="card"><h3>${h}</h3><p class="v">${v}</p><div class="track">${track}</div><div class="scale"><span>${lo}</span><span>${hi}</span></div><p class="soft">${p}</p></div>`;
  const band=(a,b)=>`<i style="left:${a}%;width:${b-a}%;background:var(--easy)"></i>`,pin=x=>`<i class="pin" style="left:${x}%"></i>`,fill=x=>`<i style="width:${x}%;background:var(--blue)"></i>`;
- $('gauges').innerHTML=G('Training load',`${r} <small>${r>1.5?'jumped':r>1.3?'rising fast':r<.8?'low':'in the healthy range'}</small>`,band(pc(.8,.4,2),pc(1.3,.4,2))+pin(pc(r,.4,2)),'Less than usual','Much more than usual',`This week against your usual. The green range is 0.8 to 1.3. ${r>1.3?'Hold back for a few days before adding more.':r<.8?'There is room to build up again, gently.':'There is room to follow the plan.'}`)
- +G('Easy running',z.length?`${easyPc}% <small>${easyPc<65?'too little':'on track'}, last 6 weeks</small>`:'–',band(75,100)+pin(easyPc),'None','All of it',`Aim for about 80%, under ${easyHr()} bpm.`)
+ const p=advice(r,S.cur,left);$('push').hidden=!p;$('push').innerHTML=p?`<h2>${p[0]}</h2><p>${p[1]}</p>`:'';
+ $('gauges').innerHTML=G('Easy running',z.length?`${easyPc}% <small>${easyPc<65?'too little':'on track'}, last 6 weeks</small>`:'–',band(75,100)+pin(easyPc),'None','All of it',`Aim for about 80%, under ${easyHr()} bpm.`)
  +G('Longest recent run',`${recent.toFixed(1)} km <small>in the last 6 weeks</small>`,fill(100*Math.min(1,recent/peakL)),'0 km',`${peakL} km, longest in the plan`,`Your longest on record is ${lng.km.toFixed(1)} km, on ${fmt(day(lng.date),{day:'numeric',month:'long'})}.`)
  +G('Steady weeks in a row',`${now3} <small>best so far: ${best}</small>`,fill(100*Math.min(1,now3/14)),'0','14 weeks','A steady week has three runs, or follows the plan.');
  const t=fit.thr;$('pred').textContent=fit.mar;$('far').textContent=lng.km.toFixed(1);
