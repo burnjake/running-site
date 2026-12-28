@@ -54,7 +54,7 @@ footer{color:var(--soft);font-size:14px}footer div{max-width:1080px;margin:auto;
 .map span{position:absolute;transform:translate(-50%,-50%);min-width:24px;padding:0 5px;border-radius:12px;background:var(--deep);color:var(--bg);font:600 13px/22px Figtree,sans-serif;text-align:center}.map .st,.map .fi{background:var(--race)}.map .st{transform:translate(0,-60%)}.map .fi{transform:translate(-100%,-60%)}
 .map small{position:absolute;transform:translate(-50%,-50%);font-size:14px;color:var(--soft);white-space:nowrap}
 .along :is(td,th){vertical-align:top}.along :is(td,th):first-child{width:48px;color:var(--soft)}.along :is(td,th):nth-child(2){text-align:left;white-space:normal}.along td .soft{display:block}
-a{color:var(--deep)}#wknote:empty{display:none}@media(max-width:760px){.map small{display:none}.map{margin-inline:-6px}.map span{font-size:12px;line-height:18px;min-width:20px;padding:0 4px}.map .up{transform:translate(-50%,-115%)}.map .dn{transform:translate(-50%,15%)}.map .st{transform:translate(0,-85%)}.river{stroke-width:8}.way{stroke-width:3}}
+.ran>:not(:last-child){text-decoration:line-through;color:var(--soft)}a{color:var(--deep)}#wknote:empty{display:none}@media(max-width:760px){.map small{display:none}.map{margin-inline:-6px}.map span{font-size:12px;line-height:18px;min-width:20px;padding:0 4px}.map .up{transform:translate(-50%,-115%)}.map .dn{transform:translate(-50%,15%)}.map .st{transform:translate(0,-85%)}.river{stroke-width:8}.way{stroke-width:3}}
 </style></head><body>
 <nav><div role="tablist" aria-label="Sections"><button role="tab" id="t-week" aria-controls="p-week" aria-selected="true" tabindex="0">Week</button><button role="tab" id="t-progress" aria-controls="p-progress" aria-selected="false" tabindex="-1">Progress</button><button role="tab" id="t-plan" aria-controls="p-plan" aria-selected="false" tabindex="-1">Plan</button><button role="tab" id="t-paces" aria-controls="p-paces" aria-selected="false" tabindex="-1">Paces</button><button role="tab" id="t-route" aria-controls="p-route" aria-selected="false" tabindex="-1">Route</button></div></nav>
 <main>
@@ -131,11 +131,13 @@ const wkm=m=>sum(between(m,add(m,7)).map(r=>r.km));
 let goal=300;try{goal=+localStorage.getItem('goal')||300;}catch{}
 $('goal').value=goal;if(!$('goal').value){goal=300;$('goal').value=300}
 
+// a week with its finished runs marked. 70% of the distance counts, because the page may shorten a run to 75%
+const build=i=>{const s=week(i),got=between(add(START,i*7),add(START,i*7+7)).slice();
+  // a run ticks off the planned run closest in both day and distance, so a long run done early is not mistaken for an easy one
+  got.reverse().forEach(r=>{const off=x=>Math.abs(gap(day(r.date),x.d))+3*Math.abs(r.km-x.km)/x.km,x=s.filter(x=>!x.done&&r.km>=x.km*.7).sort((a,b)=>off(a)-off(b))[0];if(x)x.done=r});return s};
+
 function state(){
  const raw=Math.floor(gap(today,START)/7),cur=Math.max(0,Math.min(13,raw));
- const build=i=>{const s=week(i),got=between(add(START,i*7),add(START,i*7+7)).slice();
-  // a run ticks off the planned run closest in both day and distance, so a long run done early is not mistaken for an easy one
-  got.reverse().forEach(r=>{const off=x=>Math.abs(gap(day(r.date),x.d))+3*Math.abs(r.km-x.km)/x.km,x=s.filter(x=>!x.done&&r.km>=x.km*.8).sort((a,b)=>off(a)-off(b))[0];if(x)x.done=r});return s};
  const s=build(cur),old=gap(today,asOf)>3;let why=old?[`This log stops on ${fmt(asOf,{day:'numeric',month:'long'})}, so the advice below follows the plan and cannot see newer runs.`]:[];
  const adjust=(list,i)=>{
   if(old)return;
@@ -199,9 +201,9 @@ function charts(cur){
  $('planRows').innerHTML=axis(50,10)+P.map((p,i)=>{const race=i===13,l=race?42.2:longOf(i),t=planned(i),ran=wkm(mon(i));any||=ran>0;const h=v=>100*v/50;
   return`<button class="col" data-w="${i}" aria-pressed="${i===sel}" aria-label="Week ${i+1}, ${race?'race week':p.cross?'planned ski week':Math.round(t)+' km'}">${p.cross?`<u class="kx" style="height:${h(12)}%"></u>`:`<b>${race?'Race':t}</b><u class="k2" style="height:${h(t-l)}%"></u><u style="--c:var(--${race?'race':'blue'});border-radius:0;height:${h(l)}%"></u>`}${ran?`<s style="height:${h(ran)}%"></s>`:''}${tick(mon(i),i&&mon(i-1))}</button>`}).join('');
  $('plankey').innerHTML='<span class="k1">Long run</span><span class="k2">Other runs</span><span class="kx">Planned ski weeks</span>'+(any?'<span class="k3">What you ran</span>':'');
- const w=week(sel),p=P[sel];
- $('detail').innerHTML=`<h3>Week ${sel+1}, from ${fmt(mon(sel),{day:'numeric',month:'long'})}</h3>${p.cross?`<p>${esc(p.cross)}</p>`:`<p class="soft">About ${total(w)} of running. Allow extra for warming up and stops.</p><ol>${w.map(x=>`<li><span>${fmt(x.d,{weekday:'short',day:'numeric',month:'short'})}</span><b>${x.km} km</b><span>${x.kind}, ${say(mins(x))}</span><span class="soft">${esc(advise(x))}</span></li>`).join('')}</ol>`}${p.tip?`<p class="soft">${esc(p.tip)}</p>`:''}`;
- $('weeks').innerHTML=P.map((p,i)=>`<tr${i===cur&&now>=0?' class="now"':''}><td>${i+1}</td><td>${fmt(mon(i),{day:'numeric',month:'short'})}</td><td>${i===13?'Marathon':p.cross?'Ski week':longOf(i)+' km'}</td><td>${i===13?'Race':p.cross?'–':planned(i)+' km'}</td></tr>`).join('');
+ const w=build(sel),p=P[sel];
+ $('detail').innerHTML=`<h3>Week ${sel+1}, from ${fmt(mon(sel),{day:'numeric',month:'long'})}</h3>${p.cross?`<p>${esc(p.cross)}</p>`:`<p class="soft">About ${total(w)} of running. Allow extra for warming up and stops.</p><ol>${w.map(x=>`<li${x.done?' class="ran"':''}><span>${fmt(x.d,{weekday:'short',day:'numeric',month:'short'})}</span><b>${x.km} km</b><span>${x.kind}, ${say(mins(x))}</span><span class="soft">${x.done?`Ran ${x.done.km.toFixed(1)} km on ${fmt(day(x.done.date),{weekday:'long'})}`:esc(advise(x))}</span></li>`).join('')}</ol>`}${p.tip?`<p class="soft">${esc(p.tip)}</p>`:''}`;
+ $('weeks').innerHTML=P.map((p,i)=>`<tr${i===cur&&now>=0?' class="now"':''}><td>${i+1}</td><td>${fmt(mon(i),{day:'numeric',month:'short'})}</td><td>${i===13?'Marathon':p.cross?'Ski week':build(i).some(x=>x.kind==='Long'&&x.done)?`<del>${longOf(i)} km</del>`:longOf(i)+' km'}</td><td>${i===13?'Race':p.cross?'–':planned(i)+' km'}</td></tr>`).join('');
 }
 $('planRows').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;picked=+b.dataset.w;charts(S.cur);$('planRows').querySelector(`[data-w="${picked}"]`).focus()};
 let S;
