@@ -86,6 +86,22 @@ a{color:var(--deep)}#wknote:empty{display:none}@media(max-width:760px){.map smal
 </section>
 </main>
 <footer><div id="status">Showing the log saved on 27 December 2026.</div></footer>
+<script type="application/json" id="plan">[
+ {"runs":[[1,5,"Easy"],[3,6,"Easy"],[5,10,"Long"]]},
+ {"runs":[[1,6,"Easy"],[3,6,"Easy"],[5,13,"Long"]]},
+ {"runs":[[1,6,"Easy"],[3,16,"Long","","Fuelling practice: take a gel after 40 minutes and another after 1 h 20."]],"tip":"Two runs this week. The long run moves to Thursday to leave a day of rest before skiing."},
+ {"runs":[],"cross":"Skiing replaces running this week, and it counts as training. Keep a rest day afterwards."},
+ {"runs":[[1,6,"Easy","Walk or skip this one if your legs are still heavy"],[3,7,"Easy"],[5,18,"Long","","Fuelling practice: take a gel every 40 minutes."]]},
+ {"runs":[[1,7,"Easy"],[3,8,"Tempo","3 × 8 min at tempo"],[5,21,"Long","","Fuelling practice: take a gel every 30 to 35 minutes."]]},
+ {"runs":[[1,6,"Easy"],[3,8,"Tempo","3 × 10 min at tempo"],[5,24,"Long","last 4 km at marathon pace","Fuelling practice: a gel every 30 minutes, using the ones you plan to take to Paris."]]},
+ {"runs":[[1,6,"Easy"],[3,13,"Long"]],"tip":"Two runs and a shorter long run, so you start the ski week fresh."},
+ {"runs":[],"cross":"Long, steady days of skiing keep your endurance up, so do not try to add runs."},
+ {"runs":[[1,6,"Easy","Walk or skip this one if your legs are still heavy"],[3,6,"Easy"],[5,28,"Long","turn back early if anything hurts","Fuelling rehearsal: race-day breakfast 2 to 3 hours before, then a gel every 30 minutes."]]},
+ {"runs":[[1,6,"Easy"],[3,8,"Marathon pace","4 km at marathon pace"],[5,32,"Long","stop at 3 h 45, however far you have got","Fuelling rehearsal: repeat what worked on the 28 km run."]],"tip":"The longest run of the plan. If the 28 km left you sore or worn out, repeat 24 km instead."},
+ {"runs":[[1,7,"Easy"],[3,9,"Marathon pace","5 km at marathon pace"],[5,19,"Long","","Last fuelling practice: same breakfast and gels as race day."]]},
+ {"runs":[[1,6,"Easy"],[3,7,"Marathon pace","3 km at marathon pace"],[5,13,"Long"]]},
+ {"runs":[[1,5,"Easy"],[3,3,"Easy"],[6,42.2,"Race day","","Take a gel every 30 minutes from the start, before you feel you need it."]]}
+]</script>
 <script>
 {
 const $=i=>document.getElementById(i),D=864e5;
@@ -98,25 +114,11 @@ const fmt=(d,o={weekday:'short',day:'numeric',month:'short'})=>d.toLocaleDateStr
 const mmss=s=>Math.floor(Math.round(s)/60)+':'+String(Math.round(s)%60).padStart(2,'0');
 const START=day('2026-12-28'),RACE=day('2027-04-04'),now=new Date(),today=add(now,0);
 // used only if data.json can't be loaded
-let runs=[['2026-12-26',12.68],['2026-12-24',6.29],['2026-12-21',10.42]].map(([date,km])=>({date,km})),longest=16.16;
+let runs=[['2026-12-26',12.68],['2026-12-24',6.29],['2026-12-21',10.42]].map(([date,km])=>({date,km})),longest=16.16,tailored=null;
 let asOf=day('2026-12-27');
 let load={date:'2026-12-27',ratio:1.48},fit={thr:329,thrHr:169,mar:'4:34:36'};
 // Each week: runs as [days after Monday, km, kind, note, fuel]. `fuel` is kept apart because `note` can be replaced and is read for paces. `cross` marks a ski week, `tip` replaces the note under the week.
-const P=[
- {runs:[[1,5,'Easy'],[3,6,'Easy'],[5,10,'Long']]},
- {runs:[[1,6,'Easy'],[3,6,'Easy'],[5,13,'Long']]},
- {runs:[[1,6,'Easy'],[3,16,'Long','','Fuelling practice: take a gel after 40 minutes and another after 1 h 20.']],tip:'Two runs this week. The long run moves to Thursday to leave a day of rest before skiing.'},
- {runs:[],cross:'Skiing replaces running this week, and it counts as training. Keep a rest day afterwards.'},
- {runs:[[1,6,'Easy','Walk or skip this one if your legs are still heavy'],[3,7,'Easy'],[5,18,'Long','','Fuelling practice: take a gel every 40 minutes.']]},
- {runs:[[1,7,'Easy'],[3,8,'Tempo','3 × 8 min at tempo'],[5,21,'Long','','Fuelling practice: take a gel every 30 to 35 minutes.']]},
- {runs:[[1,6,'Easy'],[3,8,'Tempo','3 × 10 min at tempo'],[5,24,'Long','last 4 km at marathon pace','Fuelling practice: a gel every 30 minutes, using the ones you plan to take to Paris.']]},
- {runs:[[1,6,'Easy'],[3,13,'Long']],tip:'Two runs and a shorter long run, so you start the ski week fresh.'},
- {runs:[],cross:'Long, steady days of skiing keep your endurance up, so do not try to add runs.'},
- {runs:[[1,6,'Easy','Walk or skip this one if your legs are still heavy'],[3,6,'Easy'],[5,28,'Long','turn back early if anything hurts','Fuelling rehearsal: race-day breakfast 2 to 3 hours before, then a gel every 30 minutes.']]},
- {runs:[[1,6,'Easy'],[3,8,'Marathon pace','4 km at marathon pace'],[5,32,'Long','stop at 3 h 45, however far you have got','Fuelling rehearsal: repeat what worked on the 28 km run.']],tip:'The longest run of the plan. If the 28 km left you sore or worn out, repeat 24 km instead.'},
- {runs:[[1,7,'Easy'],[3,9,'Marathon pace','5 km at marathon pace'],[5,19,'Long','','Last fuelling practice: same breakfast and gels as race day.']]},
- {runs:[[1,6,'Easy'],[3,7,'Marathon pace','3 km at marathon pace'],[5,13,'Long']]},
- {runs:[[1,5,'Easy'],[3,3,'Easy'],[6,42.2,'Race day','','Take a gel every 30 minutes from the start, before you feel you need it.']]}];
+const P=JSON.parse($('plan').textContent);
 const cap1=t=>t[0].toUpperCase()+t.slice(1);
 const week=i=>P[i].runs.map(([o,km,kind,note,fuel])=>({d:add(START,i*7+o),km,kind,fuel,note:kind==='Race day'?'Start slower than feels right.':kind==='Long'?(note?cap1(note)+'.':`Under about ${easyHr()+5} bpm throughout. Walk the hills.`):kind==='Easy'?(note?note+'.':`Keep under ${easyHr()} bpm, slow enough to talk in full sentences. Walk if you need to.`):note+', the rest easy.'}));
 // a run cut to under 75 minutes needs no fuel
@@ -168,9 +170,10 @@ const mins=x=>{
 };
 const say=m=>{const v=Math.round(m/5)*5;return v<60?`${v}\u00a0min`:`${Math.floor(v/60)}\u00a0h${v%60?'\u00a0'+String(v%60).padStart(2,'0'):''}`};
 const total=l=>say(sum(l.map(mins)));
-// At most two things to focus on, most important first. Plain words only: the figures stay on the Progress tab.
+// Claude's advice when the daily job has some (advice.py), otherwise these rules: at most two things, most important first. Plain words only: the figures stay on the Progress tab.
 function advice(r,cur,left,easyPc,streak){
  if(left<=0||gap(today,asOf)>4)return[];
+ if(tailored)return tailored.map(p=>[p.title,p.text]);
  if(P[cur].cross)return[['Count this week as training','Your legs are working even without running. Rest when you feel tired.']];
  const a=[];
  if(r>1.5)a.push(['Ease off for a few days','The last week was a big jump from what you normally do. Rest today if you can, and keep the next run short.']);
@@ -231,7 +234,7 @@ function render(){
  const mid=100-easyPc-hardPc,lab=v=>v>=14?`${v}%`:'';
  $('mix').innerHTML=z.length?`<span>Your runs</span><span class="stack">${[['easy',easyPc],['mid',mid],['hard',hardPc]].map(([c,v])=>`<i class="${c}" style="width:${v}%">${lab(v)}</i>`).join('')}</span><span>Aim for</span><span class="stack"><i class="easy" style="width:80%">about 80% easy</i><i class="mid" style="width:20%"></i></span>`:'';
  $('efforts').innerHTML=runs.filter(r=>r.zones&&day(r.date)>=SINCE).slice(0,10).map(r=>`<span>${fmt(day(r.date),{day:'numeric',month:'short'})}</span>${stack(r.zones)}<span>${r.km.toFixed(1)} km</span>`).join('');
- const focus=advice(r,S.cur,left,z.length?easyPc:100,now3);$('push').hidden=!focus.length;$('focus').innerHTML=focus.map(([h,t])=>`<li><h3>${h}</h3><p>${t}</p></li>`).join('');
+ const focus=advice(r,S.cur,left,z.length?easyPc:100,now3);$('push').hidden=!focus.length;$('focus').innerHTML=focus.map(([h,t])=>`<li><h3>${esc(h)}</h3><p>${esc(t)}</p></li>`).join('');
  const t=fit.thr;$('pred').textContent=fit.mar;$('far').textContent=longest.toFixed(1);
  const A=110,B=190,e=easyHr(),h=fit.thrHr;
  $('hr').innerHTML=[['easy','Easy',A,e],['mid','Moderate',e,h],['hard','Hard',h,B]].map(([c,n,a,b])=>`<i class="${c}" style="width:${100*(b-a)/(B-A)}%">${n}</i>`).join('');
@@ -261,7 +264,7 @@ document.addEventListener('touchend',e=>{if(!from||e.target.tagName==='SELECT')r
   const d=await(await fetch('data.json',{cache:'no-store'})).json();
   const a=d.runs.filter(r=>/^\d{4}-\d\d-\d\d$/.test(r.date)&&r.km>0).sort((x,y)=>y.date<x.date?-1:1);
   if(!a.length||!/^\d{4}-\d\d-\d\d$/.test(d.updated)||!(d.longest>0)||!(d.load.ratio>0)||!(d.fit.thr>0))throw 0;
-  runs=a;load=d.load;fit={thrHr:169,...d.fit};longest=d.longest;asOf=day(d.updated);render();
+  runs=a;load=d.load;fit={thrHr:169,...d.fit};longest=d.longest;tailored=d.advice||null;asOf=day(d.updated);render();
   $('status').textContent='COROS log updated '+fmt(asOf,{day:'numeric',month:'long',year:'numeric'})+'.';
  }catch{$('status').textContent='Could not load the latest log. Showing the one saved on 27 December 2026.'}
 })();
