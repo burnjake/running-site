@@ -170,7 +170,7 @@ const mins=x=>{
 };
 const say=m=>{const v=Math.round(m/5)*5;return v<60?`${v}\u00a0min`:`${Math.floor(v/60)}\u00a0h${v%60?'\u00a0'+String(v%60).padStart(2,'0'):''}`};
 const total=l=>say(sum(l.map(mins)));
-// Claude's advice when the daily job has some (advice.py), otherwise these rules: at most two things, most important first. Plain words only: the figures stay on the Progress tab.
+// Mistral's advice when the daily job has some (advice.py), otherwise these rules: at most two things, most important first. Plain words only: the figures stay on the Progress tab.
 function advice(r,cur,left,easyPc,streak){
  if(left<=0||gap(today,asOf)>4)return[];
  if(tailored)return tailored.map(p=>[p.title,p.text]);
