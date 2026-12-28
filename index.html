@@ -68,7 +68,7 @@ footer{color:var(--soft);font-size:14px}footer div{max-width:1080px;margin:auto;
 <div class="card"><h2 id="h-effort"></h2><p id="p-effort" class="soft"></p><div class="eff big" id="mix"></div><h3>Time at each effort, by run</h3><p class="key"><span class="easy">Easy</span><span class="mid">Moderate</span><span class="hard">Hard</span></p><div class="eff" id="efforts"></div></div>
 </section>
 <section role="tabpanel" id="p-plan" aria-labelledby="t-plan" tabindex="0" hidden>
-<div class="card"><h2 id="h-plan">Long runs build to 32 km, then ease off for the race</h2><p class="soft">Kilometres planned each week. Choose a week to see its runs.</p><div class="chart" id="planRows" role="group" aria-label="Planned weeks"></div><p class="key" id="plankey"></p><div class="detail" id="detail" aria-live="polite"></div></div>
+<div class="card"><h2 id="h-plan">Long runs build to 32 km, then ease off for the race</h2><p class="soft" id="planp">Kilometres planned each week. Choose a week to see its runs.</p><div class="chart" id="planRows" role="group" aria-label="Planned weeks"></div><p class="key" id="plankey"></p><div class="detail" id="detail" aria-live="polite"></div></div>
 <div class="card"><h2>Practise eating on long runs from 16 km</h2><p class="soft" style="margin-top:8px">Your stomach needs training too. Start with about 30 g of carbohydrate an hour and build towards 50 to 60 g. Many gels have 20 to 25 g, but check the packet.</p><p class="soft" style="margin-top:8px">Take gels with a few sips of water, and drink when you are thirsty rather than as much as you can. If one upsets your stomach, try another brand or smaller amounts more often. Try nothing new on race day.</p></div>
 <div class="card"><h2>Every week</h2><table class="weeks"><thead><tr><th>Week</th><th>Starts</th><th>Long run</th><th>Total</th></tr></thead><tbody id="weeks"></tbody></table></div>
 </section>
@@ -97,7 +97,7 @@ footer{color:var(--soft);font-size:14px}footer div{max-width:1080px;margin:auto;
  {"runs":[[1,6,"Easy"],[3,13,"Long"]],"tip":"Two runs and a shorter long run, so you start the ski week fresh."},
  {"runs":[],"cross":"Long, steady days of skiing keep your endurance up, so do not try to add runs."},
  {"runs":[[1,6,"Easy","Walk or skip this one if your legs are still heavy"],[3,6,"Easy"],[5,28,"Long","turn back early if anything hurts","Fuelling rehearsal: race-day breakfast 2 to 3 hours before, then a gel every 30 minutes."]]},
- {"runs":[[1,6,"Easy"],[3,8,"Marathon pace","4 km at marathon pace"],[5,32,"Long","stop at 3 h 45, however far you have got","Fuelling rehearsal: repeat what worked on the 28 km run."]],"tip":"The longest run of the plan. If the 28 km left you sore or worn out, repeat 24 km instead."},
+ {"runs":[[1,6,"Easy"],[3,8,"Marathon pace","4 km at marathon pace"],[5,32,"Long","stop at 3 h 45, however far you have got","Fuelling rehearsal: repeat what worked on your last long run."]],"tip":"The longest run of the plan. If the 28 km left you sore or worn out, repeat 24 km instead."},
  {"runs":[[1,7,"Easy"],[3,9,"Marathon pace","5 km at marathon pace"],[5,19,"Long","","Last fuelling practice: same breakfast and gels as race day."]]},
  {"runs":[[1,6,"Easy"],[3,7,"Marathon pace","3 km at marathon pace"],[5,13,"Long"]]},
  {"runs":[[1,5,"Easy"],[3,3,"Easy"],[6,42.2,"Race day","","Take a gel every 30 minutes from the start, before you feel you need it."]]}
@@ -120,7 +120,7 @@ let load={date:'2026-12-27',ratio:1.48},fit={thr:329,thrHr:169,mar:'4:34:36'};
 // Each week: runs as [days after Monday, km, kind, note, fuel]. `fuel` is kept apart because `note` can be replaced and is read for paces. `cross` marks a ski week, `tip` replaces the note under the week.
 const P=JSON.parse($('plan').textContent);
 const cap1=t=>t[0].toUpperCase()+t.slice(1);
-const week=i=>P[i].runs.map(([o,km,kind,note,fuel])=>({d:add(START,i*7+o),km,kind,fuel,note:kind==='Race day'?'Start slower than feels right.':kind==='Long'?(note?cap1(note)+'.':`Under about ${easyHr()+5} bpm throughout. Walk the hills.`):kind==='Easy'?(note?note+'.':`Keep under ${easyHr()} bpm, slow enough to talk in full sentences. Walk if you need to.`):note+', the rest easy.'}));
+const week=i=>P[i].runs.map(([o,km,kind,note,fuel])=>({d:add(START,i*7+o),km,kind,fuel,opt:/^Optional/.test(note||''),note:kind==='Race day'?'Start slower than feels right.':kind==='Long'?(note?cap1(note)+'.':`Under about ${easyHr()+5} bpm throughout. Walk the hills.`):kind==='Easy'?(note?note+'.':`Keep under ${easyHr()} bpm, slow enough to talk in full sentences. Walk if you need to.`):note+', the rest easy.'}));
 // a run cut to under 75 minutes needs no fuel
 const advise=x=>x.note+(x.fuel&&mins(x)>=75?' '+x.fuel:'');
 const planned=i=>sum(P[i].runs.map(x=>x[1])),longOf=i=>Math.max(0,...P[i].runs.filter(x=>x[2]==='Long').map(x=>x[1]));
@@ -148,13 +148,14 @@ function state(){
    if(x.done||x.kind==='Race day'||!ran(-1)||ran(0)||late<today||late>=add(START,i*7+7)||busy(1)||busy(2))return;
    why.push(`You ran on ${fmt(add(x.d,-1),{weekday:'long'})}, so the ${x.kind==='Long'?'long':'next'} run moves to ${fmt(late,{weekday:'long'})}.`);x.d=late});
   const before=add(START,(i-1)*7);
-  if(i>0&&i<13&&list.length&&!P[i-1].cross&&asOf>=add(before,6)&&between(before,add(before,7)).length<2){const easy=Math.max(...P[i-1].runs.filter(x=>x[2]!=='Long').map(x=>x[1]));list.forEach(y=>{if(y.done||y.kind==='Long')return;y.km=Math.min(y.km,easy);y.kind='Easy';y.note=`Under ${easyHr()} bpm. Just get back into the rhythm.`});why.push('You ran less than twice last week, so this week has no hard running. Just get back into the rhythm.')}
+  if(i>0&&i<13&&list.length&&!P[i-1].cross&&asOf>=add(before,6)&&between(before,add(before,7)).length<2){const easy=Math.max(...P[i-1].runs.filter(x=>x[2]!=='Long').map(x=>x[1]));list.forEach(y=>{if(y.done||y.kind==='Long')return;y.km=Math.min(y.km,easy);y.kind='Easy';y.note=`Under ${easyHr()} bpm. Just get back into the rhythm.`});if(!/missed most/.test(P[i].why||''))why.push('You ran less than twice last week, so this week has no hard running. Just get back into the rhythm.')}
   const x=list.find(y=>!y.done&&y.d>=today);
   if(i<13&&x&&load.ratio>1.5&&gap(today,day(load.date))<=3){x.km=Math.max(3,Math.round(x.km*.75));x.kind=x.kind==='Long'?'Long':'Easy';x.note='Shortened and kept easy while your body catches up.';why.push(`You did much more than usual over the last week, so the next run is shorter and easy.`)}
  };
  adjust(s,cur);
  let nx=s.find(x=>!x.done&&x.d>=today);
  for(let j=cur+1;!nx&&j<14;j++){const n=week(j);if(j===cur+1)adjust(n,j);nx=n.find(x=>x.d>=today)}
+ if(raw>=0&&P[cur].why)why.unshift(P[cur].why);
  if(raw>=0&&P[cur].cross)why=['This is a planned ski week, so there is no running to fit in.'];
  return{raw,cur,s,nx,why};
 }
@@ -202,7 +203,7 @@ function charts(cur){
   return`<button class="col" data-w="${i}" aria-pressed="${i===sel}" aria-label="Week ${i+1}, ${race?'race week':p.cross?'planned ski week':Math.round(t)+' km'}">${p.cross?`<u class="kx" style="height:${h(12)}%"></u>`:`<b>${race?'Race':t}</b><u class="k2" style="height:${h(t-l)}%"></u><u style="--c:var(--${race?'race':'blue'});border-radius:0;height:${h(l)}%"></u>`}${ran?`<s style="height:${h(ran)}%"></s>`:''}${tick(mon(i),i&&mon(i-1))}</button>`}).join('');
  $('plankey').innerHTML='<span class="k1">Long run</span><span class="k2">Other runs</span><span class="kx">Planned ski weeks</span>'+(any?'<span class="k3">What you ran</span>':'');
  const w=build(sel),p=P[sel];
- $('detail').innerHTML=`<h3>Week ${sel+1}, from ${fmt(mon(sel),{day:'numeric',month:'long'})}</h3>${p.cross?`<p>${esc(p.cross)}</p>`:`<p class="soft">About ${total(w)} of running. Allow extra for warming up and stops.</p><ol>${w.map(x=>`<li${x.done?' class="ran"':''}><span>${fmt(x.d,{weekday:'short',day:'numeric',month:'short'})}</span><b>${x.km} km</b><span>${x.kind}, ${say(mins(x))}</span><span class="soft">${x.done?`Ran ${x.done.km.toFixed(1)} km on ${fmt(day(x.done.date),{weekday:'long'})}`:esc(advise(x))}</span></li>`).join('')}</ol>`}${p.tip?`<p class="soft">${esc(p.tip)}</p>`:''}`;
+ $('detail').innerHTML=`<h3>Week ${sel+1}, from ${fmt(mon(sel),{day:'numeric',month:'long'})}</h3>${p.cross?`<p>${esc(p.cross)}</p>`:`<p class="soft">About ${total(w)} of running. Allow extra for warming up and stops.</p><ol>${w.map(x=>`<li${x.done?' class="ran"':''}><span>${fmt(x.d,{weekday:'short',day:'numeric',month:'short'})}</span><b>${x.km} km</b><span>${x.kind}, ${say(mins(x))}</span><span class="soft">${x.done?`Ran ${x.done.km.toFixed(1)} km on ${fmt(day(x.done.date),{weekday:'long'})}`:esc(advise(x))}</span></li>`).join('')}</ol>`}${p.why||p.tip?`<p class="soft">${esc(p.why||p.tip)}</p>`:''}`;const peak=Math.round(Math.max(...P.map((_,i)=>i<now?0:longOf(i)),...between(START,RACE).map(r=>r.km)));$('h-plan').textContent=`Long runs build to ${peak} km, then ease off for the race`;const n=P.filter(p=>p.why).length;$('planp').textContent=(n?`${n} week${n>1?'s have':' has'} been adjusted to match your running. `:'')+(n&&peak<24?'That is short for a marathon, so talk to your trainer about your goal. ':'')+'Kilometres planned each week. Choose a week to see its runs.';
  $('weeks').innerHTML=P.map((p,i)=>`<tr${i===cur&&now>=0?' class="now"':''}><td>${i+1}</td><td>${fmt(mon(i),{day:'numeric',month:'short'})}</td><td>${i===13?'Marathon':p.cross?'Ski week':build(i).some(x=>x.kind==='Long'&&x.done)?`<del>${longOf(i)} km</del>`:longOf(i)+' km'}</td><td>${i===13?'Race':p.cross?'–':planned(i)+' km'}</td></tr>`).join('');
 }
 $('planRows').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;picked=+b.dataset.w;charts(S.cur);$('planRows').querySelector(`[data-w="${picked}"]`).focus()};
@@ -222,7 +223,7 @@ function render(){
  $('wkp').textContent=P[cur].cross?'Planned ski week':raw<0?`${goalKm} km planned, about ${total(s)}`:`${did.toFixed(0)} of ${goalKm} km done${s.some(x=>!x.done&&x.d>=today)?`, about ${total(s.filter(x=>!x.done&&x.d>=today))} to go`:''}`;
  $('days').innerHTML=[...Array(7).keys()].map(k=>{const d=add(mon,k),x=s.find(x=>x.done&&x.done.date===iso(d))||s.find(x=>!x.done&&+x.d===+d),ran=runs.find(r=>r.date===iso(d)),t=fmt(d,{weekday:'short',day:'numeric'})+(+d===+today?', today':'');
   if(P[cur].cross)return`<li class="run"><span>${t}</span><small>Skiing</small></li>`;
-  return x?`<li class="${x.done?'done':x===nx?'nxt':'run'}"><span>${t}</span><b>${x.km} km</b><small>${x.kind}${ran?`<br>Ran ${ran.km.toFixed(1)} km`:`<br>${say(mins(x))}`}${!ran&&x.d<today&&x.d<asOf?'<br>Missed':''}</small></li>`:ran?`<li class="done"><span>${t}</span><b>${ran.km.toFixed(1)} km</b><small>Extra run</small></li>`:`<li class="rest"><span>${t}</span><small>Rest</small></li>`}).join('');
+  return x?`<li class="${x.done?'done':x===nx?'nxt':'run'}"><span>${t}</span><b>${x.km} km</b><small>${x.kind}${ran?`<br>Ran ${ran.km.toFixed(1)} km`:`<br>${say(mins(x))}`}${!ran&&!x.opt&&x.d<today&&x.d<asOf?'<br>Missed':''}</small></li>`:ran?`<li class="done"><span>${t}</span><b>${ran.km.toFixed(1)} km</b><small>Extra run</small></li>`:`<li class="rest"><span>${t}</span><small>Rest</small></li>`}).join('');
  $('wknote').textContent=P[cur].tip||'';
  const end=Math.floor(gap(asOf,START)/7)+(asOf.getDay()===0?1:0);
  const kept=i=>between(add(START,i*7),add(START,i*7+7)).length>=(i>=0&&i<14?Math.min(3,P[i].runs.length):3);
@@ -266,7 +267,7 @@ document.addEventListener('touchend',e=>{if(!from||e.target.tagName==='SELECT')r
   const d=await(await fetch('data.json',{cache:'no-store'})).json();
   const a=d.runs.filter(r=>/^\d{4}-\d\d-\d\d$/.test(r.date)&&r.km>0).sort((x,y)=>y.date<x.date?-1:1);
   if(!a.length||!/^\d{4}-\d\d-\d\d$/.test(d.updated)||!(d.longest>0)||!(d.load.ratio>0)||!(d.fit.thr>0))throw 0;
-  runs=a;load=d.load;fit={thrHr:169,...d.fit};longest=d.longest;tailored=d.advice||null;asOf=day(d.updated);render();
+  runs=a;load=d.load;fit={thrHr:169,...d.fit};longest=d.longest;tailored=d.advice||null;(d.plan||[]).forEach(c=>{P[c.week]={runs:c.runs,why:c.why}});asOf=day(d.updated);render();
   $('status').textContent='COROS log updated '+fmt(asOf,{day:'numeric',month:'long',year:'numeric'})+'.';
  }catch{$('status').textContent='Could not load the latest log. Showing the one saved on 27 December 2026.'}
 })();
