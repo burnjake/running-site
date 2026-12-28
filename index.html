@@ -61,7 +61,7 @@ footer{color:var(--soft);font-size:14px}footer div{max-width:1080px;margin:auto;
 <section role="tabpanel" id="p-week" aria-labelledby="t-week" tabindex="0">
 <div class="hero"><div><p id="when"></p><h1 id="title">Paris marathon coach</h1><p id="nextp"></p><ul class="facts" id="facts"></ul></div><p class="count" id="count"></p></div>
 <div class="card"><div class="head"><h2 id="wkh">This week</h2><p id="wkp" class="soft"></p></div><ol class="days" id="days"></ol><p id="why"></p><p id="wknote" class="soft" style="margin-top:8px"></p></div>
-<div class="card" id="push"><h2>Focus on</h2><ol class="focus" id="focus"></ol></div>
+<div class="card" id="push"><h2 id="pushh">Focus on</h2><p class="soft" id="oli" hidden>Your virtual coach, going by your COROS data</p><ol class="focus" id="focus"></ol></div>
 </section>
 <section role="tabpanel" id="p-progress" aria-labelledby="t-progress" tabindex="0" hidden>
 <div class="card"><h2 id="h-steady"></h2><p id="p-steady" class="soft"></p><div class="chart" id="logRows" role="img"></div><p class="key" style="margin:0"><span class="k1">3 or more runs</span><span class="k2">1 or 2 runs</span></p></div>
@@ -236,7 +236,7 @@ function render(){
  const mid=100-easyPc-hardPc,lab=v=>v>=14?`${v}%`:'';
  $('mix').innerHTML=z.length?`<span>Your runs</span><span class="stack">${[['easy',easyPc],['mid',mid],['hard',hardPc]].map(([c,v])=>`<i class="${c}" style="width:${v}%">${lab(v)}</i>`).join('')}</span><span>Aim for</span><span class="stack"><i class="easy" style="width:80%">about 80% easy</i><i class="mid" style="width:20%"></i></span>`:'';
  $('efforts').innerHTML=runs.filter(r=>r.zones&&day(r.date)>=SINCE).slice(0,10).map(r=>`<span>${fmt(day(r.date),{day:'numeric',month:'short'})}</span>${stack(r.zones)}<span>${r.km.toFixed(1)} km</span>`).join('');
- const focus=advice(r,S.cur,left,z.length?easyPc:100,now3);$('push').hidden=!focus.length;$('focus').innerHTML=focus.map(([h,t])=>`<li><h3>${esc(h)}</h3><p>${esc(t)}</p></li>`).join('');
+ const focus=advice(r,S.cur,left,z.length?easyPc:100,now3);$('push').hidden=!focus.length;const oli=!!tailored&&left>0&&gap(today,asOf)<=4;$('pushh').textContent=oli?'Oli says':'Focus on';$('oli').hidden=!oli;$('focus').innerHTML=focus.map(([h,t])=>`<li><h3>${esc(h)}</h3><p>${esc(t)}</p></li>`).join('');
  const t=fit.thr;$('pred').textContent=fit.mar;$('far').textContent=longest.toFixed(1);
  const A=110,B=190,e=easyHr(),h=fit.thrHr;
  $('hr').innerHTML=[['easy','Easy',A,e],['mid','Moderate',e,h],['hard','Hard',h,B]].map(([c,n,a,b])=>`<i class="${c}" style="width:${100*(b-a)/(B-A)}%">${n}</i>`).join('');
