@@ -92,6 +92,7 @@ const $=i=>document.getElementById(i),D=864e5;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const day=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
 const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const gap=(a,b)=>Math.round((a-b)/D);
 const fmt=(d,o={weekday:'short',day:'numeric',month:'short'})=>d.toLocaleDateString('en-GB',o);
 const mmss=s=>Math.floor(Math.round(s)/60)+':'+String(Math.round(s)%60).padStart(2,'0');
@@ -131,12 +132,17 @@ $('goal').value=goal;if(!$('goal').value){goal=300;$('goal').value=300}
 function state(){
  const raw=Math.floor(gap(today,START)/7),cur=Math.max(0,Math.min(13,raw));
  const build=i=>{const s=week(i),got=between(add(START,i*7),add(START,i*7+7)).slice();
-  got.reverse().forEach(r=>{const off=x=>Math.abs(day(r.date)-x.d),x=s.filter(x=>!x.done&&r.km>=x.km*.8).sort((a,b)=>off(a)-off(b))[0];if(x)x.done=r});return s};
+  // a run ticks off the planned run closest in both day and distance, so a long run done early is not mistaken for an easy one
+  got.reverse().forEach(r=>{const off=x=>Math.abs(gap(day(r.date),x.d))+3*Math.abs(r.km-x.km)/x.km,x=s.filter(x=>!x.done&&r.km>=x.km*.8).sort((a,b)=>off(a)-off(b))[0];if(x)x.done=r});return s};
  const s=build(cur),old=gap(today,asOf)>3;let why=old?[`This log stops on ${fmt(asOf,{day:'numeric',month:'long'})}, so the advice below follows the plan and cannot see newer runs.`]:[];
  const adjust=(list,i)=>{
   if(old)return;
   const longest=Math.max(0,...runs.filter(r=>gap(today,day(r.date))<=28).map(r=>r.km)),cap=Math.max(8,Math.round(Math.max(longest+3,longest*1.17))),L=list.find(x=>x.kind==='Long');
   if(L&&!L.done&&L.km>cap){why.push(`The long run is cut from ${L.km} to ${cap} km because your longest run in the last four weeks was ${longest.toFixed(1)} km.`);L.km=cap;L.note='Easy throughout.'}
+  // ran the day before a planned run: move it a day later if that leaves a rest day after it
+  if(!P[i+1]?.cross)list.forEach(x=>{const ran=k=>between(add(x.d,k),add(x.d,k+1)).length,busy=k=>list.some(y=>!y.done&&+y.d===+add(x.d,k)),late=add(x.d,1);
+   if(x.done||x.kind==='Race day'||!ran(-1)||ran(0)||late<today||late>=add(START,i*7+7)||busy(1)||busy(2))return;
+   why.push(`You ran on ${fmt(add(x.d,-1),{weekday:'long'})}, so the ${x.kind==='Long'?'long':'next'} run moves to ${fmt(late,{weekday:'long'})}.`);x.d=late});
   const before=add(START,(i-1)*7);
   if(i>0&&i<13&&list.length&&!P[i-1].cross&&asOf>=add(before,6)&&between(before,add(before,7)).length<2){const easy=Math.max(...P[i-1].runs.filter(x=>x[2]!=='Long').map(x=>x[1]));list.forEach(y=>{if(y.done||y.kind==='Long')return;y.km=Math.min(y.km,easy);y.kind='Easy';y.note=`Under ${easyHr()} bpm. Just get back into the rhythm.`});why.push('You ran less than twice last week, so this week has no hard running. Just get back into the rhythm.')}
   const x=list.find(y=>!y.done&&y.d>=today);
@@ -209,9 +215,9 @@ function render(){
  $('wkh').textContent=raw<0?'Week 1 starts on Monday':`Week ${cur+1} of 14`;
  const mon=add(START,cur*7),did=wkm(mon),goalKm=sum(s.map(x=>x.km));
  $('wkp').textContent=P[cur].cross?'Planned ski week':raw<0?`${goalKm} km planned, about ${total(s)}`:`${did.toFixed(0)} of ${goalKm} km done${s.some(x=>!x.done&&x.d>=today)?`, about ${total(s.filter(x=>!x.done&&x.d>=today))} to go`:''}`;
- $('days').innerHTML=[...Array(7).keys()].map(k=>{const d=add(mon,k),x=s.find(x=>+x.d===+d),t=fmt(d,{weekday:'short',day:'numeric'})+(+d===+today?', today':'');
+ $('days').innerHTML=[...Array(7).keys()].map(k=>{const d=add(mon,k),x=s.find(x=>x.done&&x.done.date===iso(d))||s.find(x=>!x.done&&+x.d===+d),ran=runs.find(r=>r.date===iso(d)),t=fmt(d,{weekday:'short',day:'numeric'})+(+d===+today?', today':'');
   if(P[cur].cross)return`<li class="run"><span>${t}</span><small>Skiing</small></li>`;
-  return x?`<li class="${x.done?'done':x===nx?'nxt':'run'}"><span>${t}</span><b>${x.km} km</b><small>${x.kind}${x.done?`<br>Ran ${x.done.km.toFixed(1)} km`:`<br>${say(mins(x))}`}${!x.done&&x.d<today&&x.d<asOf?'<br>Missed':''}</small></li>`:`<li class="rest"><span>${t}</span><small>Rest</small></li>`}).join('');
+  return x?`<li class="${x.done?'done':x===nx?'nxt':'run'}"><span>${t}</span><b>${x.km} km</b><small>${x.kind}${ran?`<br>Ran ${ran.km.toFixed(1)} km`:`<br>${say(mins(x))}`}${!ran&&x.d<today&&x.d<asOf?'<br>Missed':''}</small></li>`:ran?`<li class="done"><span>${t}</span><b>${ran.km.toFixed(1)} km</b><small>Extra run</small></li>`:`<li class="rest"><span>${t}</span><small>Rest</small></li>`}).join('');
  $('wknote').textContent=P[cur].tip||'';
  const end=Math.floor(gap(asOf,START)/7)+(asOf.getDay()===0?1:0);
  const kept=i=>between(add(START,i*7),add(START,i*7+7)).length>=(i>=0&&i<14?Math.min(3,P[i].runs.length):3);
